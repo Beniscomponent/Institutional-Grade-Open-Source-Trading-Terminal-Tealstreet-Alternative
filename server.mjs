@@ -27,6 +27,7 @@ const auth=await createAuth(store,{cookieName:'schizo_local_edition_'+port});
 const mime={'.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.ts':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon','.woff2':'font/woff2','.ttf':'font/ttf','.wasm':'application/wasm','.wav':'audio/wav'};
 const json=(res,value,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
 async function body(req){let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>8*1024*1024)throw Error('Request too large');chunks.push(chunk);}let data=Buffer.concat(chunks);if(req.headers['content-encoding']==='gzip')data=gunzipSync(data,{maxOutputLength:16*1024*1024});const text=data.toString('utf8');if(!text)return {};if(req.headers['content-type']?.includes('application/x-www-form-urlencoded'))return Object.fromEntries(new URLSearchParams(text));try{return JSON.parse(text);}catch{return text;}}
+const {version}=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));
 const authPage=await fs.readFile(path.join(root,'assets/auth.html'));
 const authHtml=res=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"});res.end(authPage);};
 const news=createNewsService(),marketEvents=createMarketEventsService(),cache=new Map();
@@ -50,7 +51,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.headers.origin&&!['http://127.0.0.1:'+port,'http://localhost:'+port].includes(req.headers.origin))return json(res,{error:'Same-origin access required'},403);
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cross-Origin-Resource-Policy','same-origin');
   const url=new URL(req.url,'http://127.0.0.1:'+port);
-  if(url.pathname==='/__local/health')return json(res,{ok:true,version:'0.6.2',mode:'local',edition:'local-fork',persistentStorage:true,authentication:true,identityProvider:'local',brokerAttribution:false,exchangeMode:'browser-worker',community:false});
+  if(url.pathname==='/__local/health')return json(res,{ok:true,version,mode:'local',edition:'local-fork',persistentStorage:true,authentication:true,identityProvider:'local',brokerAttribution:false,exchangeMode:'browser-worker',community:false});
   if(url.pathname==='/help'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','Content-Security-Policy':"default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'self'; base-uri 'none'"});res.end(await fs.readFile(path.join(root,'public/help.html')));return;}
   if(await auth.handle(req,res,url,json,body,authHtml))return;
   const context=auth.resolve(req),relative=decodeURIComponent(url.pathname).replace(/^\/+/, '');

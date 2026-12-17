@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const runtime = fileURLToPath(new URL('../', import.meta.url));
+const runtime = process.env.SCHIZO_TEST_RUNTIME || fileURLToPath(new URL('../', import.meta.url));
 const serverPath = path.join(runtime, 'server.mjs');
 await access(serverPath).catch(() => {
   throw new Error('Run npm ci before this check. See README.md.');

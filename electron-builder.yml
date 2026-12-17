@@ -1,0 +1,44 @@
+appId: pro.schizo.terminal.local
+productName: Schizo Terminal Local
+# The backend uses the real application directory as its working directory.
+asar: false
+npmRebuild: false
+files:
+  - assets/**/*
+  - electron/**/*
+  - lib/**/*
+  - public/**/*
+  - "!public/static/schizo/emojis/**/*"
+  - research/trade-flight.txt
+  - server.mjs
+  - package.json
+  - LICENSE
+  - THIRD-PARTY.md
+  - MONACO-LICENSE.txt
+  - MONACO-NOTICES.txt
+win:
+  icon: public/static/schizo/icon.ico
+  target: nsis
+  artifactName: Schizo-Terminal-Local-Windows-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+mac:
+  category: public.app-category.finance
+  icon: build/icon.png
+  target: dmg
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
+  artifactName: Schizo-Terminal-Local-macOS-${arch}.${ext}
+linux:
+  executableName: schizo-terminal-local
+  category: Finance
+  icon: public/static/schizo/icon.png
+  target:
+    - deb
+    - AppImage
+  artifactName: Schizo-Terminal-Local-Linux-x64.${ext}

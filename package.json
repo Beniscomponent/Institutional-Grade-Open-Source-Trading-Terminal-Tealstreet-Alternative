@@ -1,11 +1,14 @@
 {
   "name": "schizo-terminal-local",
-  "version": "0.6.2",
+  "version": "0.6.3",
+  "main": "electron/main.cjs",
+  "author": "Schizo Terminal <Beniscomponent@users.noreply.github.com>",
   "private": true,
   "type": "module",
   "description": "Institutional-Grade Open-Source Trading Terminal",
   "scripts": {
     "start": "npm run desktop",
+    "dist": "electron-builder --publish never",
     "setup": "node node_modules/electron/install.js",
     "test": "node --test tests/*.test.mjs && node scripts/check-local-edition.mjs",
     "check:public": "node scripts/check-local-edition.mjs --public-markets",
@@ -18,9 +21,10 @@
     "ws": "^8.22.0"
   },
   "devDependencies": {
-    "electron": "^44.8.0"
+    "electron": "44.8.0",
+    "electron-builder": "26.18.0"
   },
   "license": "AGPL-3.0-only",
   "homepage": "https://schizo.pro/",
-  "repository": "github:Beniscomponent/schizo-terminal-local"
+  "repository": "github:Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative"
 }

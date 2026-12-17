@@ -39,7 +39,7 @@ function startServer(){
 }
 app.whenReady().then(async()=>{
  await startServer();
- const window=new BrowserWindow({title:'Schizo Terminal Local',icon:path.join(root,'public/static/schizo/icon.ico'),width:1500,height:950,backgroundColor:DEFAULT_PALETTE.background,titleBarStyle:'hidden',...(process.platform!=='darwin'?{titleBarOverlay:{color:DEFAULT_PALETTE.background,symbolColor:DEFAULT_PALETTE.foreground,height:HEIGHT}}:{}),webPreferences:{preload:path.join(__dirname,'chrome-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
+ const window=new BrowserWindow({title:'Schizo Terminal Local',icon:path.join(root,'public/static/schizo',process.platform==='win32'?'icon.ico':'icon.png'),width:1500,height:950,backgroundColor:DEFAULT_PALETTE.background,titleBarStyle:'hidden',...(process.platform!=='darwin'?{titleBarOverlay:{color:DEFAULT_PALETTE.background,symbolColor:DEFAULT_PALETTE.foreground,height:HEIGHT}}:{}),webPreferences:{preload:path.join(__dirname,'chrome-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
  mainWindow=window;
  const chrome=attachWindowChrome({window,WebContentsView,Menu,ipcMain,origin});
  attachPerformanceCapture({contents:chrome.terminal,ipcMain,root});

@@ -11,5 +11,7 @@ machine-key
 *.zip
 .local-app/
 renderer-*/
+dist/
+build/
 release-check.cjs
 public/static/schizo/emojis/

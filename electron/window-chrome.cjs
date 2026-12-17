@@ -48,8 +48,10 @@ function attachWindowChrome({window, WebContentsView, Menu, ipcMain, origin, pla
     {id:'window',label:'Window',submenu:[{role:'minimize'},{role:'zoom'},{role:'close'}]}
   ]);
   Menu.setApplicationMenu(applicationMenu);
-  window.setAutoHideMenuBar(false);
-  window.setMenuBarVisibility(false);
+  if (platform !== 'darwin') {
+    window.setAutoHideMenuBar(false);
+    window.setMenuBarVisibility(false);
+  }
   function showMenu(key, x) {
     if (!MENU_KEYS.includes(key) || typeof x !== 'number' || !Number.isFinite(x)) return;
     const menu = applicationMenu.getMenuItemById(key).submenu;
