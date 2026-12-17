@@ -65,10 +65,4 @@ Now some absolute menace can download the terminal, move the button, run it on t
 
 It gets worse. If they do a better job than we did, they can share their version. If we get too full of ourselves, they can fork the project and carry on without us. We’ve spent months building a trading terminal and somehow managed to give our users the option to fire us.
 
-That’s the deal. The terminal belongs to the people who use it. The code is here, the license is here, and the **Fork** button is just up there.
-
-If you’d like a demonstration, Tealstreet, we’ve booked the conference room from 2:00 to 2:01.
-
-That includes questions.
-
-*Schizo Terminal*
+That’s the deal. The terminal belongs to the people who use it.
