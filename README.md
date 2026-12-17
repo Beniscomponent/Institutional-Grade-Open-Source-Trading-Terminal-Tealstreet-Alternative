@@ -1,29 +1,5 @@
 # Institutional-Grade Open-Source Trading Terminal — Tealstreet Alternative
 
-## An open letter to Tealstreet
-
-Dear Tealstreet,
-
-Imagine a trader wants a button moved six pixels to the left.
-
-A request of this magnitude deserves a dedicated Discord thread, a community poll and at least one person saying “Love the feedback, we’ll pass it on to the team.” Then it goes on the roadmap for Q4. Specifying a year would be reckless.
-
-We’ve taken a shortcut. **We gave traders the source code.**
-
-Now some absolute menace can download the terminal, move the button, run it on their own machine and be back at the chart before we’ve finished typing “Could you send a screenshot?”
-
-It gets worse. If they do a better job than we did, they can share their version. If we get too full of ourselves, they can fork the project and carry on without us. We’ve spent months building a trading terminal and somehow managed to give our users the option to fire us.
-
-That’s the deal. The terminal belongs to the people who use it. The code is here, the license is here, and the **Fork** button is just up there.
-
-If you’d like a demonstration, Tealstreet, we’ve booked the conference room from 2:00 to 2:01.
-
-That includes questions.
-
-*Schizo Terminal*
-
----
-
 **Schizo Terminal Local** brings charts, order flow, execution, risk controls and trade review together in a desktop workspace. Create a local profile and run the app on your own computer. No Auth0 account, rented server or hosted Schizo login is required.
 
 [Website](https://schizo.pro/) · [Try the browser demo](https://schizo.pro/demo) · [Documentation](https://schizo.pro/docs) · [License](LICENSE)
@@ -72,3 +48,27 @@ Tests use fixtures and a temporary loopback account. They check market restricti
 Original Schizo Terminal code is licensed under [GNU AGPL version 3](LICENSE). See [Third-party notices](THIRD-PARTY.md) for separately licensed components, including the bundled charting software.
 
 Tealstreet is mentioned for comparison. This is an independent project. Product and exchange names belong to their respective owners.
+
+---
+
+## An open letter to Tealstreet
+
+Dear Tealstreet,
+
+Imagine a trader wants a button moved six pixels to the left.
+
+A request of this magnitude deserves a dedicated Discord thread, a community poll and at least one person saying “Love the feedback, we’ll pass it on to the team.” Then it goes on the roadmap for Q4. Specifying a year would be reckless.
+
+We’ve taken a shortcut. **We gave traders the source code.**
+
+Now some absolute menace can download the terminal, move the button, run it on their own machine and be back at the chart before we’ve finished typing “Could you send a screenshot?”
+
+It gets worse. If they do a better job than we did, they can share their version. If we get too full of ourselves, they can fork the project and carry on without us. We’ve spent months building a trading terminal and somehow managed to give our users the option to fire us.
+
+That’s the deal. The terminal belongs to the people who use it. The code is here, the license is here, and the **Fork** button is just up there.
+
+If you’d like a demonstration, Tealstreet, we’ve booked the conference room from 2:00 to 2:01.
+
+That includes questions.
+
+*Schizo Terminal*
