@@ -1,0 +1,125 @@
+.schizo-header-brand {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  width: max-content;
+  height: 40px;
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--foreground, #edf4f2);
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  outline-offset: 3px;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.Header-module__T9yf2a__flexContainer:has(> .Header-module__T9yf2a__flexContainerShrink > .schizo-header-brand) {
+  gap: 12px;
+}
+
+.schizo-header-brand__mark {
+  display: block;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  transition: filter 180ms ease;
+}
+
+.schizo-header-brand__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left;
+}
+
+.schizo-header-brand__name {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 17px;
+  letter-spacing: -0.45px;
+  transition: text-shadow 180ms ease;
+}
+
+.schizo-header-brand__caption {
+  color: #35d5b5;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.schizo-header-brand:hover,
+.schizo-header-brand:focus-visible {
+  border-color: #26e0ba30;
+  background-color: #26e0ba08;
+  box-shadow: 0 0 18px #26e0ba12, inset 0 0 12px #26e0ba06;
+  text-decoration: none;
+}
+
+.schizo-header-brand:hover .schizo-header-brand__mark,
+.schizo-header-brand:focus-visible .schizo-header-brand__mark {
+  filter: drop-shadow(0 0 5px #26e0ba75);
+}
+
+.schizo-header-brand:hover .schizo-header-brand__name,
+.schizo-header-brand:focus-visible .schizo-header-brand__name {
+  text-shadow: 0 0 12px #26e0ba50;
+}
+
+.schizo-header-brand:focus-visible {
+  outline: 2px solid #35d5b5;
+}
+
+.schizo-header-brand.is-compact {
+  min-width: 32px;
+  width: 32px;
+  padding: 4px 0;
+}
+
+.schizo-header-brand.is-compact .schizo-header-brand__copy {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schizo-header-brand,
+  .schizo-header-brand__mark,
+  .schizo-header-brand__name {
+    transition: none;
+  }
+}
+
+.schizo-news-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 2px 8px;
+  color: var(--card-text2, #b5c4c4);
+  font-size: 11px;
+  line-height: 16px;
+}
+.schizo-news-status__dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b39a60;
+}
+.schizo-news-status[data-connection="live"] .schizo-news-status__dot {
+  background: #26d6a5;
+}
+.schizo-news-status[data-connection="idle"] .schizo-news-status__dot {
+  background: #777;
+}

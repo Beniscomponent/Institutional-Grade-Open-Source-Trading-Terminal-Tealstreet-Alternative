@@ -1,0 +1,17 @@
+{
+  "name": "Schizo Terminal",
+  "short_name": "Schizo Terminal",
+  "id": "/trade",
+  "start_url": "/trade",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101418",
+  "theme_color": "#101418",
+  "icons": [
+    {
+      "src": "/static/favicon_package/android-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Schizo Terminal</title>
+  <link rel="stylesheet" href="chrome.css">
+  <script src="chrome.js" defer></script>
+</head>
+<body>
+  <header class="titlebar" aria-label="Schizo Terminal desktop">
+    <nav class="menubar" role="menubar" aria-label="Application menu">
+      <button role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-keyshortcuts="Alt+F" data-menu="file" tabindex="0">File</button>
+      <button role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-keyshortcuts="Alt+E" data-menu="edit" tabindex="-1">Edit</button>
+      <button role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-keyshortcuts="Alt+V" data-menu="view" tabindex="-1">View</button>
+      <button role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-keyshortcuts="Alt+W" data-menu="window" tabindex="-1">Window</button>
+    </nav>
+    <div class="drag-space" aria-hidden="true"></div>
+    <div class="edition" aria-hidden="true">DESKTOP</div>
+  </header>
+</body>
+</html>

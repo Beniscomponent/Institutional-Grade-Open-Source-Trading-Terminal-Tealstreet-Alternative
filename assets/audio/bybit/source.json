@@ -1,0 +1,13 @@
+{
+  "source": "https://www.bybit.com/static/fe-uniform-trading-trade/assets/excution-sound-CAKBO8N0.mp3",
+  "sha256": "977b0dea80bf927fab9eb05995549e9d4adfc80ebb6d706f9174ff6465aee1a9",
+  "ownerRequested": true,
+  "processing": "Decoded to stereo PCM WAV; amplitude reduction only; playback retains existing 0.5 execution multiplier.",
+  "sourcePeak": 0.9506568908691406,
+  "assetGain": 0.42076168998711927,
+  "assetPeakCeiling": 0.4,
+  "maximumExecutionPeak": 0.2,
+  "rate": 48000,
+  "channels": 2,
+  "duration": 0.672
+}

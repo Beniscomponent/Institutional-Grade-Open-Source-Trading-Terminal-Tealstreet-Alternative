@@ -1,0 +1,26 @@
+{
+  "purpose": "Venue identification in public trade data; marks belong to their respective owners.",
+  "retrieved": "2026-10-28",
+  "assets": [
+    {
+      "file": "bitfinex.ico",
+      "url": "https://www.bitfinex.com/assets/favicons/bitfinex.ico",
+      "sha256": "8e1c6ffdb0f07584eaf8c117010e1f887b1781dc2ce57cdcc606d2303bfe8cd7"
+    },
+    {
+      "file": "deribit.png",
+      "url": "https://www.deribit.com//favicon/prod/favicon-32x32.png",
+      "sha256": "fb79adef47eeee6fc6bac9089f33cdcec360f3e70bf18cc6d8ab877035f4056a"
+    },
+    {
+      "file": "extended.svg",
+      "url": "https://framerusercontent.com/images/VgSPD6KMlQwC4OFot36eciJWM.svg",
+      "sha256": "b7185c0e78ccd6e96557ca31e058d991e4040b142d8471231c9516488f27c2b2"
+    },
+    {
+      "file": "xyz.png",
+      "url": "https://trade.xyz/icons/favicon.png",
+      "sha256": "475c3fa4cbf57b8eb3419e75c02b9fc83aa8d5b14632cdfdf068b04b8e9ff001"
+    }
+  ]
+}

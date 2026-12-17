@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <style>@media(max-width:1099px){#intro{display:none}}</style>
+  <defs>
+    <radialGradient id="glow" cx="15%" cy="85%" r="75%">
+      <stop stop-color="#123c32" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#081011" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#081011"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  <svg id="intro" width="50%" height="100%" viewBox="0 0 700 900">
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <g transform="translate(90 220)">
+      <rect width="64" height="64" rx="15" fill="#0b1519"/>
+      <path d="M18 20h29L19 32h25L18 44l29-12H22l25-12H18" fill="none" stroke="#29d5b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M39 44h8" fill="none" stroke="#b59af8" stroke-width="5" stroke-linecap="round"/>
+      <text x="84" y="41" fill="#e5efec" font-size="24" font-weight="600">Schizo Terminal</text>
+      <rect x="304" y="19" width="52" height="25" rx="3" fill="none" stroke="#315e50"/>
+      <text x="316" y="36" fill="#6ee2c1" font-size="11" font-weight="700" letter-spacing="2">WEB</text>
+    </g>
+    <text x="90" y="362" fill="#82b9a9" font-size="12" font-weight="600" letter-spacing="2.5">YOUR TRADING WORKSPACE</text>
+    <g fill="#e5efec" font-size="64" font-weight="600" letter-spacing="-2.5">
+      <text x="90" y="450">Your terminal.</text>
+      <text x="90" y="526">Live markets.</text>
+      <text x="90" y="602" fill="#39d6b1">Your device vault.</text>
+    </g>
+    <g fill="#a4beb5" font-size="17">
+      <text x="90" y="670">Sign in, then return to your saved workspace.</text>
+      <text x="90" y="702">Your exchange keys stay encrypted on your device.</text>
+    </g>
+  </g>
+  </svg>
+</svg>

@@ -1,0 +1,242 @@
+.schizo-bybit-setup{color:var(--st-ink);max-width:100%;min-height:0;container-type:inline-size}
+.schizo-binance-markets>.schizo-binance-feedback{margin:12px 0 0}
+.schizo-binance-feedback{flex:none;padding:11px 13px;margin:0 0 13px;border:1px solid color-mix(in srgb,var(--st-accent) 35%,var(--st-border));border-radius:8px;background:color-mix(in srgb,var(--st-accent) 5%,var(--st-surface));color:var(--st-ink);font-size:11px;line-height:1.5}.schizo-binance-feedback.has-error{border-color:color-mix(in srgb,#ed5c7b 45%,var(--st-border));background:color-mix(in srgb,#ed5c7b 5%,var(--st-surface))}.schizo-binance-feedback>strong{display:block;font-size:12px}.schizo-binance-feedback p{margin:4px 0 0;color:var(--st-muted)}.schizo-binance-feedback-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:9px}.schizo-binance-feedback-actions button{padding:4px 12px;border:1px solid var(--st-border);border-radius:5px;background:var(--st-raised);color:var(--st-ink);font:inherit;cursor:pointer}.schizo-binance-feedback a{color:var(--st-accent);font-size:10px}.schizo-binance-feedback details{margin-top:7px;color:var(--st-muted);font-size:10px}.schizo-binance-feedback summary{cursor:pointer;width:fit-content}.schizo-binance-feedback pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:110px;overflow:auto}
+.schizo-connect-heading{display:flex;align-items:center;gap:15px;padding:5px 32px 22px 0;border-bottom:1px solid var(--st-border);margin-bottom:22px}
+.schizo-connect-mark{display:grid;place-items:center;flex-shrink:0;width:56px;height:56px;background:linear-gradient(145deg,#25292e,#141b20);border:1px solid #3a3f43;border-radius:15px;box-shadow:inset 0 1px 0 #ffffff08}
+.schizo-connect-mark img{width:36px!important;height:36px!important;object-fit:contain}
+.schizo-connect-eyebrow{font-size:7px!important;font-weight:600;letter-spacing:.16em;color:var(--st-accent)!important;margin:0 0 7px!important}
+.schizo-connect-heading h2{font-size:23px!important;font-weight:580;letter-spacing:-.7px;line-height:1.2;margin:0 0 7px!important}
+.schizo-connect-heading p:last-child{color:var(--st-muted);font-size:11px;line-height:1.5;margin:0}
+.schizo-bybit-setup>[class*="subtitle"]{display:none}
+.schizo-bybit-form [class*="formWrapper"],.schizo-bybit-form [class*="formBody"]{padding:0!important;min-height:0}
+.schizo-bybit-form [class*="formBody"]{padding-right:5px!important}
+.schizo-connect-section{margin:0 0 18px;padding:0 0 17px;border-bottom:1px solid var(--st-border);min-width:0}
+.schizo-connect-section-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.schizo-connect-section-heading>span{display:grid;place-items:center;flex-shrink:0;width:22px;height:22px;background:color-mix(in srgb,var(--st-accent) 7%,var(--st-surface));border:1px solid color-mix(in srgb,var(--st-accent) 24%,var(--st-border));border-radius:7px;color:var(--st-accent);font-size:8px;font-variant-numeric:tabular-nums}
+.schizo-connect-section-heading h3{font-size:12px;font-weight:550;letter-spacing:-.15px;margin:0;color:var(--st-ink)}
+.schizo-connect-section-note{font-size:10px;line-height:1.65;color:var(--st-muted);margin:-3px 0 13px;max-width:52ch}
+.schizo-connect-choice-group{margin-top:12px}
+.schizo-connect-choice-group>p{font-size:9px;font-weight:500;color:var(--st-muted);margin:0 0 7px}
+.schizo-bybit-form [data-testid$="-tiles"]{gap:8px!important;margin:0!important}
+.schizo-bybit-form [data-testid$="-tiles"] button{min-height:53px!important;border-radius:9px!important;padding:11px 12px!important;box-shadow:none!important;background:var(--st-raised);border-color:var(--st-border);text-align:left;transition:border-color .15s,background .15s}
+.schizo-bybit-form [data-testid$="-tiles"] button[aria-pressed=true]{background:color-mix(in srgb,var(--st-accent) 9%,var(--st-surface))!important;border-color:var(--st-accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-accent) 15%,transparent)!important}
+.schizo-bybit-form [data-testid$="-tiles"] button:hover{border-color:var(--st-accent)!important}
+.schizo-bybit-form [data-testid$="-tiles"] [class*="title"]{font-size:11px!important;font-weight:550!important}
+.schizo-bybit-form [data-testid$="-tiles"] [class*="description"]{font-size:9px!important;color:var(--st-muted)!important;font-weight:400!important;line-height:1.4}
+.schizo-bybit-form .ant-form-item{margin-bottom:13px}
+.schizo-bybit-form .ant-form-item:last-child{margin-bottom:0}
+.schizo-bybit-form .ant-form-item-label{padding-bottom:6px!important}
+.schizo-bybit-form .ant-form-item-label>label{font-size:10px!important;font-weight:500!important;color:var(--st-muted)!important}
+.schizo-bybit-form .ant-input,.schizo-bybit-form .ant-input-affix-wrapper{min-height:37px!important;border-radius:8px!important;background:var(--st-raised)!important;border:1px solid var(--st-border)!important;padding:8px 11px!important;font-size:11px!important;box-shadow:none}
+.schizo-bybit-form .ant-input-affix-wrapper .ant-input{min-height:0!important;border:0!important;padding:0!important;border-radius:0!important;background:transparent!important}
+.schizo-bybit-form .ant-input:hover,.schizo-bybit-form .ant-input-affix-wrapper:hover{border-color:color-mix(in srgb,var(--st-accent) 55%,var(--st-border))!important}
+.schizo-bybit-form .ant-input:focus,.schizo-bybit-form .ant-input-affix-wrapper-focused{border-color:var(--st-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--st-accent) 12%,transparent)!important}
+.schizo-bybit-form [class*="nameColorRow"]{gap:9px!important}
+.schizo-bybit-form .ant-color-picker-trigger{width:37px;height:37px;border-radius:9px!important;padding:6px;background:var(--st-raised);border:1px solid var(--st-border)!important}
+.schizo-bybit-form [data-testid="exchange-setup-note"]{border:1px solid color-mix(in srgb,#e8be68 30%,var(--st-border));border-radius:9px;background:color-mix(in srgb,#e8be68 5%,var(--st-surface));color:var(--st-muted);font-size:10px;line-height:1.65;padding:11px 13px;margin:0 0 18px}
+.schizo-connect-region{margin:0 0 17px;border:1px solid var(--st-border);border-radius:9px;background:color-mix(in srgb,var(--st-raised) 45%,var(--st-surface));overflow:hidden}
+.schizo-connect-region>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:11px 12px;color:var(--st-muted);font-size:10px}
+.schizo-connect-region>summary::-webkit-details-marker{display:none}
+.schizo-connect-region>summary>span:last-child{font-size:15px;font-weight:350;color:var(--st-accent)}
+.schizo-connect-region[open]>summary>span:last-child{transform:rotate(45deg)}
+.schizo-connect-region>div{border-top:1px solid var(--st-border);padding:12px}
+.schizo-connect-region .ant-form-item-extra{font-size:9px;line-height:1.6;padding:7px 0 0}
+.schizo-connect-region .ant-form-item-extra span{color:var(--st-muted)!important}
+.schizo-connect-guide{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--st-border);border-radius:10px;background:linear-gradient(120deg,color-mix(in srgb,var(--st-accent) 5%,var(--st-surface)),var(--st-surface));text-decoration:none!important;color:var(--st-ink)!important;margin:0 0 5px}
+.schizo-connect-guide:hover{border-color:var(--st-accent)}
+.schizo-connect-guide-icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border:1px solid var(--st-border);border-radius:8px;color:var(--st-accent)}
+.schizo-connect-guide-icon svg{width:18px;height:18px}
+.schizo-connect-guide>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.schizo-connect-guide strong{font-size:10px;font-weight:550}
+.schizo-connect-guide>span:nth-child(2)>span{font-size:9px;color:var(--st-muted)}
+.schizo-connect-guide>span:last-child{color:var(--st-accent);font-size:16px}
+.schizo-bybit-form [class*="submitSection"]{display:grid!important;grid-template-columns:auto 1fr;gap:8px!important;border-top:1px solid var(--st-border);padding:12px 0 0!important;margin-top:16px;background:var(--st-surface)}
+.schizo-connect-storage{grid-column:1/-1;color:var(--st-muted);font-size:8px;letter-spacing:.02em;padding:0 0 4px}
+.schizo-connect-storage:before{content:'◈';color:var(--st-accent);margin-right:6px}
+.schizo-bybit-form [class*="submitSection"] button{min-height:39px!important;border-radius:8px!important;font-size:11px!important;box-shadow:none!important}
+.schizo-bybit-form :focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
+@container(max-width:400px){.schizo-connect-heading{gap:11px;padding-bottom:18px;margin-bottom:18px}.schizo-connect-mark{width:45px;height:45px;border-radius:12px}.schizo-connect-mark img{width:29px!important;height:29px!important}.schizo-connect-heading h2{font-size:20px!important}.schizo-connect-eyebrow{font-size:6px!important;letter-spacing:.1em}.schizo-connect-heading p:last-child{font-size:9px}.schizo-bybit-form [data-testid$="-tiles"] button{padding:9px!important}.schizo-connect-choice-group [data-testid="exchange-variant-tiles"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.schizo-connect-section-note{font-size:9px}.schizo-connect-section{margin-bottom:15px;padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.schizo-bybit-form [data-testid$="-tiles"] button{transition:none}}
+
+@container(min-width:600px){
+ .schizo-bybit-form [class*="__formBody"]{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"markets markets" "notice notice" "name credentials" "region credentials" "guide guide";column-gap:22px;align-content:start}
+ .schizo-connect-markets{grid-area:markets;display:grid;grid-template-columns:1fr 1.5fr;gap:0 16px}
+ .schizo-connect-markets>.schizo-connect-section-heading{grid-column:1/-1}
+ .schizo-connect-markets>.schizo-connect-choice-group{margin-top:0}
+ .schizo-connect-section:has([data-testid="add-account-name-input"]){grid-area:name;border-bottom:0;margin-bottom:8px;padding-bottom:7px}
+ .schizo-connect-section:has(#add-account_apiKey){grid-area:credentials;border-bottom:0;margin-bottom:0;padding-bottom:15px}
+ .schizo-connect-region{grid-area:region;align-self:start}
+ .schizo-connect-guide{grid-area:guide}
+ .schizo-bybit-form [data-testid="exchange-setup-note"]{grid-area:notice}
+ .schizo-connect-section-note{font-size:9px;margin-bottom:10px}
+ .schizo-bybit-form [data-testid$="-tiles"] button{padding:10px!important}
+ .schizo-bybit-form .ant-form-item{margin-bottom:10px}
+}
+
+.schizo-bybit-form [data-testid="exchange-environment-tiles"]>[class*="__group"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.schizo-bybit-form [data-testid="exchange-variant-tiles"]>[class*="__group"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:800px){[class*="Modal-module"][class*="__content"]:has(.schizo-bybit-setup){height:min(760px,calc(100dvh - 48px))!important;max-height:calc(100dvh - 48px)!important}}
+
+.schizo-bybit-form [data-testid="exchange-environment-tiles"]>[class*="__group"],.schizo-bybit-form [data-testid="exchange-variant-tiles"]>[class*="__group"]{display:grid!important;gap:8px!important}
+.schizo-bybit-form [data-testid$="-tiles"] button{grid-column:auto!important;width:100%!important;min-width:0!important}
+.schizo-connect-coverage{padding:13px 14px;margin-top:12px;border:1px solid color-mix(in srgb,var(--st-accent) 28%,var(--st-border));border-radius:9px;background:color-mix(in srgb,var(--st-accent) 4%,var(--st-surface))}.schizo-connect-coverage strong{font-size:12px;color:var(--st-ink);font-weight:550}.schizo-connect-coverage p{font-size:10px;line-height:1.6;color:var(--st-muted);margin:6px 0}.schizo-connect-coverage small{font-size:9px;line-height:1.6;color:var(--st-muted)}
+
+.schizo-connect-coverage{grid-column:1/-1}
+
+/* Use the available desktop height; retain real overflow on short/mobile screens. */
+@media(min-width:800px){
+ [class*="Modal-module"][class*="__modal"]:has(.schizo-bybit-setup){width:min(760px,calc(100vw - 32px))!important}
+ [class*="Modal-module"][class*="__content"]:has(.schizo-bybit-setup){height:min(820px,calc(100dvh - 24px))!important;max-height:calc(100dvh - 24px)!important}
+ .schizo-connect-heading{padding-bottom:16px;margin-bottom:16px}
+}
+.schizo-connect-coverage{padding:10px 12px;margin-top:12px;align-self:start}
+.schizo-connect-coverage strong{font-size:10px}
+.schizo-connect-coverage p{font-size:9px;margin:4px 0 0;line-height:1.5}
+.schizo-bybit-form [class*="__formBody"]{mask-image:none;-webkit-mask-image:none}
+@container(min-width:600px){
+ .schizo-bybit-form [class*="__formBody"]{grid-template-areas:"markets markets" "name credentials" "guide credentials"}
+ .schizo-bybit-form [class*="__formBody"]:has([data-testid="exchange-setup-note"]){grid-template-areas:"markets markets" "name credentials" "notice credentials" "guide credentials"}
+ .schizo-connect-markets:not(:has([data-testid="exchange-variant-tiles"]))>.schizo-connect-choice-group{grid-column:1/-1}
+ .schizo-bybit-form [data-testid="exchange-setup-note"]{padding:9px 11px;margin:3px 0 6px;font-size:9px;line-height:1.5;align-self:start}
+ .schizo-connect-markets{margin-bottom:14px;padding-bottom:14px}
+ .schizo-connect-guide{padding:10px 12px;align-self:start;margin-top:4px}
+ .schizo-connect-section:has([data-testid="add-account-name-input"]){align-self:start}
+}
+.schizo-spot-coverage{display:grid;gap:12px;padding:16px;border:1px solid var(--border-color,#2a3c41);border-radius:10px;background:rgba(41,195,162,.035);color:var(--text-color,#dce6e9)}
+.schizo-spot-coverage-heading,.schizo-spot-coverage-futures,.schizo-spot-coverage-option{display:flex;align-items:center;gap:12px;min-width:0}
+.schizo-spot-coverage-heading{justify-content:space-between}.schizo-spot-coverage-heading>span,.schizo-spot-coverage small,.schizo-spot-coverage-note{color:#8fa5ac;font-size:12px}
+.schizo-spot-coverage-futures,.schizo-spot-coverage-option{padding:12px;border:1px solid #2b3b40;border-radius:7px}.schizo-spot-coverage-option{cursor:pointer}.schizo-spot-coverage-option[data-spot-enabled=true]{border-color:#2bc3a4;background:rgba(43,195,164,.07)}
+.schizo-spot-coverage-option input{accent-color:#2bc3a4;width:16px;height:16px;flex:none}.schizo-spot-coverage strong,.schizo-spot-coverage small{display:block}.schizo-spot-coverage-futures>div,.schizo-spot-coverage-option>div{flex:1;min-width:0}.schizo-spot-coverage-futures>span:last-child,.schizo-spot-no-borrow{font-size:11px;color:#6bd6c0;white-space:nowrap}
+.schizo-spot-coverage p{margin:0;line-height:1.6}.schizo-spot-coverage details{border-top:1px solid #2b3b40;padding-top:10px;font-size:12px;color:#96abb0}.schizo-spot-coverage summary{cursor:pointer;color:#cedbdd}.schizo-spot-coverage details p{margin-top:10px}
+.schizo-spot-trading-panel{flex:none;margin:8px 10px;padding:10px 12px;border:1px solid #2d5751;border-radius:8px;background:rgba(43,195,164,.04);font-size:11px;line-height:1.5;color:#9bb0b5}.schizo-spot-trading-panel>div:first-child{display:flex;justify-content:space-between;gap:8px;color:#67d7c0}.schizo-spot-trading-panel p{margin:5px 0 0}.schizo-spot-available{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;color:#d4e1e3}
+.schizo-bybit-form [class*="__formBody"]>div:has(.schizo-spot-coverage){grid-area:spot}
+.schizo-bybit-form [class*="__formBody"]:has(.schizo-spot-coverage){grid-template-areas:"markets" "spot" "name" "credentials" "guide"}
+@container(min-width:600px){.schizo-bybit-form [class*="__formBody"]:has(.schizo-spot-coverage){grid-template-areas:"markets markets" "spot spot" "name credentials" "guide credentials"}}
+/* Shared connection styling for Hyperliquid's API-wallet setup. */
+.schizo-hl-form{display:flex;flex-direction:column;gap:18px;min-width:0;color:var(--foreground,#d7e0e4)}
+.schizo-hl-intro{margin:0;color:var(--text-secondary,#91a2aa);font-size:12px;line-height:1.65}
+.schizo-hl-form .schizo-connect-section{padding:18px;border:1px solid var(--border,#2c3a40);border-radius:10px;background:var(--background,#101619)}
+.schizo-hl-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.schizo-hl-form button{border:1px solid var(--border,#304148);border-radius:7px;padding:9px 14px;background:var(--background-secondary,#1b252a);color:inherit;cursor:pointer;font:inherit;font-size:12px;transition:border-color .15s,background .15s}
+.schizo-hl-form button:hover:enabled{border-color:#36bba7}
+.schizo-hl-form button:disabled{opacity:.5;cursor:default}
+.schizo-hl-form button:focus-visible,.schizo-hl-form input:focus-visible{outline:2px solid #38c8b0;outline-offset:2px}
+.schizo-hl-form button[aria-pressed=true]{border-color:#31bda6;background:rgba(49,189,166,.12);color:#50d9c2}
+.schizo-hl-tiles button{text-align:left;padding:12px}
+.schizo-hl-tiles strong,.schizo-hl-tiles small{display:block}
+.schizo-hl-tiles small{color:var(--text-secondary,#91a2aa);margin-top:4px;font-size:11px}
+.schizo-hl-field{display:flex;flex-direction:column;gap:7px;margin:14px 0;min-width:0;font-size:12px;font-weight:600}
+.schizo-hl-field input{box-sizing:border-box;width:100%;height:38px;border:1px solid var(--border,#304148);border-radius:6px;padding:9px 11px;background:var(--background-secondary,#1b252a);color:inherit;font:inherit;font-weight:400;min-width:0}
+.schizo-hl-field small,.schizo-hl-check small{font-size:11px;line-height:1.6;font-weight:400;color:var(--text-secondary,#91a2aa)}
+.schizo-hl-name-row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:start}
+.schizo-hl-color input{width:52px;padding:5px;cursor:pointer}
+.schizo-hl-check{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:12px;line-height:1.6;cursor:pointer}
+.schizo-hl-check input{accent-color:#31bda6;margin:3px 0 0;flex:none}
+.schizo-hl-check strong,.schizo-hl-check small{display:block}
+.schizo-hl-methods{display:flex;gap:8px;flex-wrap:wrap}
+.schizo-hl-methods button{flex:1;min-width:120px}
+.schizo-hl-wallet{padding:12px;margin-top:12px;background:rgba(49,189,166,.055);border-radius:7px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.schizo-hl-wallet p{margin:0 0 10px}
+.schizo-hl-connected{color:#49ceb7;font-size:11px;overflow-wrap:anywhere}
+.schizo-hl-secret{position:relative}
+.schizo-hl-secret .schizo-hl-field input{padding-right:82px}
+.schizo-hl-secret .schizo-hl-reveal{position:absolute;right:5px;top:28px;border:0;padding:6px 8px;font-size:10px;background:transparent}
+.schizo-hl-link{display:inline-block;font-size:11px;color:#43ccb6;text-decoration:none;margin-top:2px}
+.schizo-hl-review{display:flex;flex-direction:column;gap:11px;min-width:0}
+.schizo-hl-review>div{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;font-size:11px}
+.schizo-hl-review span{color:var(--text-secondary,#91a2aa)}
+.schizo-hl-review strong{font-weight:500;overflow-wrap:anywhere}
+.schizo-hl-review p{font-size:11px;color:#43ccb6;margin:6px 0 0}
+.schizo-hl-status,.schizo-hl-error{padding:11px 13px;border-radius:7px;line-height:1.6;font-size:12px;margin:0;overflow-wrap:anywhere}
+.schizo-hl-status{background:rgba(49,189,166,.08);color:#43ccb6}
+.schizo-hl-error{background:rgba(238,91,126,.09);border:1px solid rgba(238,91,126,.3);color:#fa9ab0}
+.schizo-hl-footer{position:sticky;bottom:-2px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0;background:var(--background,#101619);border-top:1px solid var(--border,#2c3a40)}
+.schizo-hl-footer>small{font-size:10px;line-height:1.6;color:var(--text-secondary,#91a2aa);flex:1;min-width:170px;max-width:280px}
+.schizo-hl-footer>div{display:flex;gap:8px;flex-wrap:wrap}
+.schizo-hl-form .schizo-hl-primary{background:#31bda6;border-color:#31bda6;color:#061512;font-weight:700}
+@media(max-width:480px){.schizo-hl-form .schizo-connect-section{padding:13px}.schizo-hl-footer>div{width:100%}.schizo-hl-footer>div button{flex:1}.schizo-hl-review>div{grid-template-columns:80px minmax(0,1fr)}}
+.schizo-spot-sizer{margin:8px 0 10px;padding:8px 0;color:var(--text-secondary,#91a5ac);font-size:10px}.schizo-spot-sizer-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.schizo-spot-sizer-heading>strong{font-variant-numeric:tabular-nums;color:var(--text-primary,#dce5e9);font-weight:600}.schizo-spot-sizer-sides{display:flex;gap:2px;padding:2px;background:var(--background-tertiary,#192226);border-radius:5px}.schizo-spot-sizer-sides button{border:0;background:transparent;color:inherit;border-radius:4px;padding:4px 7px;font:inherit;cursor:pointer}.schizo-spot-sizer-sides button[aria-pressed=true]{background:#31bea228;color:#47d5bd}.schizo-spot-sizer input[type=range]{display:block;width:100%;height:14px;margin:0;accent-color:var(--color-bull,#2fc0a6);cursor:ew-resize}.schizo-spot-sizer input:disabled{opacity:.4;cursor:default}.schizo-spot-sizer small{display:block;margin-top:7px;font-size:9px;line-height:1.45}
+
+/* Keep account choices, coverage and credentials visible in one form. */
+[class*="Modal-module"][class*="__modal"]:has(.schizo-bybit-setup){width:min(860px,calc(100vw - 24px))!important}
+[class*="Modal-module"][class*="__content"]:has(.schizo-bybit-setup){height:auto!important;max-height:calc(100dvh - 24px)!important}
+.schizo-bybit-setup .schizo-connect-heading{gap:12px;padding-top:0;padding-bottom:12px;margin-bottom:14px}
+.schizo-bybit-setup .schizo-connect-mark{width:46px;height:46px;border-radius:12px}
+.schizo-bybit-setup .schizo-connect-heading h2{font-size:21px!important}
+.schizo-bybit-setup .schizo-connect-heading p:last-child{font-size:10px}
+.schizo-bybit-form [class*="__formBody"]{mask-image:none!important;-webkit-mask-image:none!important;align-content:start}
+.schizo-bybit-form .schizo-connect-section{padding:0 0 12px;margin:0 0 12px}
+.schizo-bybit-form .schizo-connect-section-heading>span{display:none}
+.schizo-bybit-form .schizo-connect-section-heading{margin-bottom:9px}
+.schizo-bybit-form .schizo-connect-markets{display:block}
+.schizo-bybit-form .schizo-connect-markets .schizo-connect-choice-group{margin-top:8px}
+.schizo-bybit-form .schizo-connect-markets [data-testid$="-tiles"] button{min-height:43px!important;padding:8px 11px!important}
+.schizo-bybit-form .schizo-spot-coverage{padding:11px;gap:6px}
+.schizo-bybit-form .schizo-spot-coverage-futures,.schizo-bybit-form .schizo-spot-coverage-option{padding:8px 10px;min-height:0}
+.schizo-bybit-form .schizo-spot-coverage-futures strong,.schizo-bybit-form .schizo-spot-coverage-option strong{font-size:11px;line-height:16px}
+.schizo-bybit-form .schizo-spot-coverage-futures small,.schizo-bybit-form .schizo-spot-coverage-option small{font-size:9px;line-height:14px}
+.schizo-bybit-form .schizo-spot-coverage-note{font-size:10px;line-height:1.6;margin:8px 0}
+.schizo-bybit-form .schizo-spot-coverage details{font-size:10px;padding-top:8px;margin-top:5px}
+.schizo-bybit-form [data-connect-section="02"] .schizo-connect-section-heading{display:none}
+.schizo-bybit-form [data-connect-section="02"]{padding:0;margin-bottom:8px;border:0}
+.schizo-bybit-form [data-connect-section="03"]{padding:0;border:0}
+.schizo-bybit-form [data-connect-section="03"] .schizo-connect-section-note{font-size:10px;line-height:1.5;margin-bottom:10px}
+.schizo-bybit-form .schizo-connect-guide{padding:10px;margin:0}
+.schizo-bybit-form [class*="submitSection"]{margin-top:12px;padding-top:10px!important}
+@container(min-width:500px){
+ .schizo-bybit-form [class*="__formBody"]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"markets name" "spot credentials" "spot guide";gap:0 20px;align-items:start}
+ .schizo-bybit-form [class*="__formBody"]:has(.schizo-spot-coverage){grid-template-areas:"markets name" "spot credentials" "spot guide"}
+ .schizo-bybit-form [class*="__formBody"]:has([data-testid="exchange-setup-note"]){grid-template-areas:"markets name" "spot credentials" "spot guide" "notice notice"}
+ .schizo-bybit-form .schizo-connect-markets{grid-area:markets;border:0}
+ .schizo-bybit-form .schizo-spot-coverage-field{grid-area:spot;margin:0!important}
+ .schizo-bybit-form [data-connect-section="02"]{grid-area:name}
+ .schizo-bybit-form [data-connect-section="03"]{grid-area:credentials}
+ .schizo-bybit-form .schizo-connect-guide{grid-area:guide}
+ .schizo-bybit-form [data-testid="exchange-setup-note"]{grid-area:notice;margin:10px 0 0}
+}
+@media(max-height:700px){
+ .schizo-bybit-setup{padding:12px!important}
+ .schizo-bybit-setup .schizo-connect-eyebrow{display:none}
+ .schizo-bybit-setup .schizo-connect-heading{padding-bottom:8px;margin-bottom:8px}
+ .schizo-bybit-setup .schizo-connect-heading p:last-child{display:none}
+ .schizo-bybit-setup .schizo-connect-heading h2{margin:0!important}
+ .schizo-bybit-setup .schizo-connect-mark{width:42px;height:42px}
+ .schizo-bybit-form .schizo-spot-coverage{padding:9px;gap:5px}
+ .schizo-bybit-form .schizo-spot-coverage-note{line-height:1.45;margin-block:6px}
+ .schizo-bybit-form .schizo-connect-markets [data-testid$="-tiles"] button{min-height:38px!important;padding:6px 8px!important}
+ .schizo-bybit-form [class*="submitSection"]{padding-top:6px!important;margin-top:8px}
+ .schizo-bybit-form [class*="submitSection"] button{min-height:34px!important}
+}
+/* Lighter keeps network, wallet/manual access and credentials in one panel. */
+.schizo-lighter-form{gap:12px}.schizo-lighter-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.schizo-lighter-form .schizo-connect-section{padding:14px}.schizo-lighter-form .schizo-connect-section h3{font-size:12px;font-weight:600;margin:0 0 10px}.schizo-lighter-form .schizo-hl-tiles{margin-bottom:14px}.schizo-lighter-form .schizo-hl-tiles button{padding:10px}.schizo-lighter-form .schizo-hl-field{margin:10px 0;font-size:11px;gap:5px}.schizo-lighter-form .schizo-hl-field small,.schizo-lighter-wallet>small{font-size:10px;line-height:1.5;color:var(--text-secondary,#91a2aa);font-weight:400}.schizo-lighter-name{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center}.schizo-lighter-name input[type=color]{width:32px;height:32px;padding:2px;border:1px solid var(--border,#304148);border-radius:6px;background:transparent}.schizo-lighter-wallet{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}.schizo-lighter-wallet p{font-size:11px;line-height:1.6;margin:0;color:var(--text-secondary,#91a2aa)}.schizo-lighter-wallet .schizo-lighter-address{color:var(--foreground,#d7e0e4);font-variant-numeric:tabular-nums}.schizo-lighter-form select{height:36px;max-width:100%;color:inherit;background:var(--background-secondary,#1b252a);border:1px solid var(--border,#304148);border-radius:6px;padding:6px 9px}.schizo-lighter-form section>a{font-size:11px;color:#50cbb9;display:inline-block;margin-top:12px}.schizo-lighter-form .schizo-hl-footer{padding:10px 0}.schizo-lighter-form .schizo-connect-mark img{object-fit:contain}@media(max-width:600px){.schizo-lighter-columns{grid-template-columns:1fr}.schizo-lighter-form{gap:10px}}
+[class*="NewApiFlowStep2-module__"][class*="__container"]:has(>.schizo-lighter-form){height:auto!important;min-height:0!important;padding:22px!important}[class*="NewApiFlowStep2-module__"][class*="__container"]:has(>.schizo-lighter-form)>[class*="__titleRow"],[class*="NewApiFlowStep2-module__"][class*="__container"]:has(>.schizo-lighter-form)>[class*="__subtitle"]{display:none!important}[class*="Modal-module__"][class*="__body"]:has(>[class*="NewApiFlowStep2-module__"]>.schizo-lighter-form){height:auto!important;max-height:none!important;overflow:visible!important}[class*="Modal-module__"][class*="__content"]:has(>[class*="__body"]>[class*="NewApiFlowStep2-module__"]>.schizo-lighter-form){height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px);overflow:auto}.wide-modal:has(>[class*="__content"]>[class*="__body"]>[class*="NewApiFlowStep2-module__"]>.schizo-lighter-form){width:min(780px,calc(100vw - 32px))!important;max-width:none!important}.schizo-lighter-form .schizo-connect-heading{padding-right:22px}
+.schizo-lighter-form .schizo-connect-heading{margin:0;padding-bottom:12px}.schizo-lighter-form .schizo-hl-field{margin:6px 0;gap:4px}.schizo-lighter-form .schizo-hl-field input{height:34px;padding:7px 10px}.schizo-lighter-form .schizo-connect-section h3{margin-bottom:7px}.schizo-lighter-form .schizo-hl-field small{line-height:1.4}.schizo-lighter-name{align-items:end}.schizo-lighter-name>label:last-child{margin-bottom:7px}.schizo-lighter-secret{position:relative}.schizo-lighter-form .schizo-lighter-secret input{padding-right:83px}.schizo-lighter-form button.schizo-lighter-reveal{position:absolute;right:4px;top:23px;height:26px;padding:3px 8px;font-size:10px;border:0;background:transparent;color:var(--text-secondary,#91a2aa)}
+/* Binance uses independent left/right flows, so account choices do not push
+   credentials away from the connection name. */
+.schizo-binance-markets{display:block!important}.schizo-binance-markets>.schizo-connect-choice-group{margin-top:12px!important}.schizo-binance-markets .schizo-connect-coverage{margin-top:12px}.schizo-binance-form [data-connect-section="03"] .schizo-connect-section-heading{margin-bottom:8px}
+@container(min-width:500px){.schizo-binance-form [class*="__formBody"],.schizo-binance-form [class*="__formBody"]:has([data-testid="exchange-setup-note"]){grid-template-areas:"markets name" "markets credentials" "guide credentials";grid-template-rows:min-content auto min-content;column-gap:22px;row-gap:10px}.schizo-binance-form [data-connect-section="02"]{margin-bottom:0}.schizo-binance-form [data-connect-section="03"]{align-self:start}.schizo-binance-form .schizo-connect-markets{margin-bottom:0;padding-bottom:0}}
+[class*="Modal-module__"][class*="__content"]:has(.schizo-binance-setup){height:auto!important;min-height:0!important;max-height:calc(100dvh - 24px)!important}.schizo-binance-setup{height:auto!important}.schizo-binance-setup [class*="__formWrapper"],.schizo-binance-setup [class*="__formBody"]{height:auto!important;flex:none!important;max-height:none!important}
+.schizo-binance-live{display:flex;align-items:center;gap:6px;margin:0 0 12px!important;font-size:10px;color:var(--text-secondary,#91a2aa)}.schizo-binance-live>span{width:5px;height:5px;border-radius:50%;background:#31bda6}.schizo-binance-form [class*="__formBody"]{align-items:start}.schizo-binance-form .schizo-connect-guide{margin-top:2px}
+
+.schizo-hl-progress{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}.schizo-hl-progress li{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid var(--st-border,#2b383d);border-radius:8px;color:var(--st-muted,#95a6ad);background:var(--st-surface,#101618)}.schizo-hl-progress li>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:7px;font-size:11px}.schizo-hl-progress strong,.schizo-hl-progress small{display:block}.schizo-hl-progress strong{font-size:11px;font-weight:550}.schizo-hl-progress small{font-size:9px;margin-top:3px}.schizo-hl-progress li[aria-current=step],.schizo-hl-progress li[data-complete=true]{border-color:#31bda6;color:#50d9c2;background:#31bda609}@media(max-width:480px){.schizo-hl-progress{gap:6px}.schizo-hl-progress li{padding:8px;gap:7px}.schizo-hl-progress small{display:none}}
+
+.schizo-hl-form .schizo-hl-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px}.schizo-hl-form .schizo-hl-primary:before{content:attr(data-step);display:grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:5px;font-size:10px}
+
+.schizo-binance-network{grid-area:network;margin:0!important}.schizo-binance-network .ant-form-item-extra{font-size:9px;line-height:1.45;color:var(--st-muted);padding-top:4px;min-height:0}.schizo-binance-network .ant-form-item-label{padding-bottom:5px!important}@container(min-width:500px){.schizo-binance-form [class*="__formBody"],.schizo-binance-form [class*="__formBody"]:has([data-testid="exchange-setup-note"]){grid-template-areas:"markets name" "markets credentials" "network credentials" "guide credentials";grid-template-rows:min-content auto min-content min-content}}
+
+/* Account choices and connection fields flow independently; no shared row can
+   separate Name from its API credentials. */
+.schizo-bybit-form [class*="__formBody"]:has(>.schizo-connect-columns){display:block!important;grid-template-areas:none!important;grid-template-rows:none!important}
+.schizo-connect-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+.schizo-connect-account-column,.schizo-connect-details-column{display:flex;flex-direction:column;gap:14px;min-width:0}
+.schizo-bybit-form .schizo-connect-columns .schizo-connect-section,.schizo-bybit-form .schizo-connect-columns .schizo-spot-coverage-field{margin:0!important;padding-bottom:0;border-bottom:0}
+.schizo-connect-details-column{border-top:1px solid var(--st-border);padding-top:16px}
+.schizo-connect-details-column>.schizo-connect-section-heading{margin:0!important}
+.schizo-bybit-form .schizo-connect-details-column>.schizo-connect-section-note{margin:-7px 0 0;font-size:10px;line-height:1.5}
+.schizo-bybit-form .schizo-connect-details-column [data-connect-section="02"],.schizo-bybit-form .schizo-connect-details-column [data-connect-section="03"]{margin:0!important;padding:0}
+.schizo-bybit-form .schizo-connect-details-column [data-connect-section="02"] .ant-form-item{margin-bottom:0}
+.schizo-connect-account-column>.schizo-binance-network{grid-area:auto}
+@container(min-width:500px){.schizo-connect-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.schizo-connect-details-column{border-top:0;padding-top:0}.schizo-connect-account-column{padding-right:23px;border-right:1px solid var(--st-border)}}
+
+.schizo-bybit-form .schizo-connect-columns .schizo-connect-guide{margin:0!important;align-self:stretch;width:auto;padding:10px;border:1px solid var(--st-border)}
+.schizo-bybit-form .schizo-connect-details-column [data-connect-section="02"],.schizo-bybit-form .schizo-connect-details-column [data-connect-section="03"]{align-self:stretch;width:100%}

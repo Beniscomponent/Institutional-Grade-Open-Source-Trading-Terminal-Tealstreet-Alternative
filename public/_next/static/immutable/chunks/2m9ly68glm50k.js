@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="e1dd1622-21b7-ec73-4b4e-5c2715be767e")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,147286,e=>{e.v({accent:"LabPnlCardModalBody-module__g4ESZG__accent",container:"LabPnlCardModalBody-module__g4ESZG__container",pepe:"LabPnlCardModalBody-module__g4ESZG__pepe",pepeEnter:"LabPnlCardModalBody-module__g4ESZG__pepeEnter",pepeLeave:"LabPnlCardModalBody-module__g4ESZG__pepeLeave",pepeRemoving:"LabPnlCardModalBody-module__g4ESZG__pepeRemoving"})}]);
+
+//# debugId=e1dd1622-21b7-ec73-4b4e-5c2715be767e

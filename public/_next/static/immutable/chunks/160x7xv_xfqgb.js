@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="6ad821d9-e3ff-c87b-1b80-4b3a3bf0d2ba")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,781729,t=>{"use strict";t.s(["precisionToString",0,function(t){if(0===t)return"1";let o="0.";for(let r=0;r<t-1;r++)o+="0";return o+"1"}])},411920,t=>{"use strict";t.s(["calcOrderBookTotal",0,t=>{let{bids:o,asks:r}=t,e=0;for(let t=0;t<o.length;t++)e+=o[t].amount,o[t].total=e;let i=0;for(let t=0;t<r.length;t++)i+=r[t].amount,r[t].total=i},"sortOrderBook",0,t=>{t.asks.sort((t,o)=>t.price-o.price),t.bids.sort((t,o)=>o.price-t.price)}])}]);
+
+//# debugId=6ad821d9-e3ff-c87b-1b80-4b3a3bf0d2ba

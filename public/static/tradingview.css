@@ -1,0 +1,110 @@
+html {
+  color-scheme: none !important;
+}
+
+.chart-page {
+  background-color: transparent !important;
+}
+
+html.theme-dark .chart-page {
+  background-color: transparent !important;
+}
+
+.loading-indicator {
+  background-color: transparent !important;
+}
+
+.chart-container-border {
+  background-color: transparent !important;
+}
+
+/* Firefox-only: remove residual rounded/transparent seams around price-scale edge */
+@supports (-moz-appearance: none) {
+  .chart-page .layout__resizer__contents,
+  .chart-page .layout--with-border-radius,
+  .chart-page .layout-with-border-radius {
+    border-radius: 0 !important;
+    background-color: var(--tv-color-pane-background, var(--color-pane-bg, transparent)) !important;
+  }
+
+  .chart-page .chart-container-border,
+  .chart-page .layout__area--center,
+  .chart-page .layout__area--right,
+  .chart-page .layout__area--bottom,
+  .chart-page .layout__area--tradingpanel {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    background-color: var(--tv-color-pane-background, var(--tv-color-platform-background, transparent)) !important;
+  }
+
+  .chart-page [class*='price-axis-currency-label-wrapper'],
+  .chart-page [class*='price-axis-currency-label'] {
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .chart-page .chart-container.multiple.active::after {
+    border-color: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  .chart-page .chart-controls-bar {
+    border-top-color: var(--tv-color-platform-background, var(--tv-color-pane-background, transparent)) !important;
+  }
+}
+
+.tv-spinner {
+  display: none !important;
+}
+
+/* Fix SVG display inside TradingView elements.
+   The global reset sets svg { display: block } which breaks
+   TradingView's popup menus and toolbar items where SVG icons
+   should appear inline with text. */
+.tv-side-toolbar svg,
+[class*='popupIndicator'] svg,
+[class*='menuItem'] svg,
+[class*='menu-'] svg,
+[class*='toolbar'] svg,
+[class*='popup'] svg,
+[class*='dropdown'] svg,
+[class*='group'] svg,
+[class*='drawingToolbar'] svg,
+[class*='floating-toolbar'] svg {
+  display: inline-block;
+}
+
+/* Mobile-specific fixes for TradingView chart elements */
+@media (max-width: 768px) {
+  /* Fix measurement/ruler tool tooltip overflow */
+  .floating-tooltip,
+  [class*='floating-toolbar'],
+  [class*='tooltipWrapper'],
+  [class*='measure'],
+  [class*='ruler'] {
+    max-width: 85vw !important;
+    overflow: visible !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  /* Ensure proper positioning for floating elements */
+  .floating-toolbar,
+  [class*='floating'] {
+    transform: translateZ(0) !important;
+  }
+
+  /* Fix touch interaction areas */
+  .chart-gui-wrapper {
+    touch-action: manipulation !important;
+  }
+
+  /* Improve text readability on small screens */
+  .pane-legend-item-value,
+  .pane-legend-item-value-wrap,
+  [class*='legend'] {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+}

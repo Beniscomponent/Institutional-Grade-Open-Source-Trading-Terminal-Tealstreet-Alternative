@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="23d39881-77af-75a7-16ab-1c60d76cae56")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,170021,e=>{"use strict";var t=e.i(442347);class r extends t.OrderlyExchange{orderlyExchangeName="Schizo Terminal DEX"}e.s(["SchizoTerminalDEXExchange",0,r])}]);
+
+//# debugId=23d39881-77af-75a7-16ab-1c60d76cae56

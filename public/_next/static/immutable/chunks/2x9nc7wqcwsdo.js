@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="b03a9cc2-3136-72cb-7417-7d93dafc901b")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,393083,e=>{"use strict";var d=e.i(843476),o=e.i(271645),i=e.i(562755),s=e.i(230913);let l=o.default.memo(({height:e,width:o})=>(0,d.jsx)(i.ModuleErrorBoundary,{moduleName:"newsFeed",children:(0,d.jsx)(s.NewsFeed,{height:e,width:o})}));l.displayName="NewsFeedModule",e.s(["NewsFeedModule",0,l])}]);
+
+//# debugId=b03a9cc2-3136-72cb-7417-7d93dafc901b

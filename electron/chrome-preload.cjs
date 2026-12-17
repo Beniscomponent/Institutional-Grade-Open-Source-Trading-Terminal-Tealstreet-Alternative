@@ -1,0 +1,9 @@
+const {contextBridge,ipcRenderer} = require('electron');
+// No generic IPC, file access or executable commands are exposed to this page.
+contextBridge.exposeInMainWorld('desktopChrome',Object.freeze({
+  initialize:() => ipcRenderer.invoke('schizo-chrome:init'),
+  openMenu:(key,x) => ipcRenderer.send('schizo-chrome:open-menu',{key,x}),
+  onState:callback => ipcRenderer.on('schizo-chrome:state',(_event,state) => callback(state)),
+  onMenuState:callback => ipcRenderer.on('schizo-chrome:menu-state',(_event,key) => callback(key)),
+  onActivate:callback => ipcRenderer.on('schizo-chrome:activate',(_event,key) => callback(key))
+}));

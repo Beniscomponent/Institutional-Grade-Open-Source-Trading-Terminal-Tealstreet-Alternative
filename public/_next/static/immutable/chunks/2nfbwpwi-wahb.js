@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="0c1d901d-6fc1-c027-5b1d-449a91456ba5")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,355098,a=>{"use strict";a.i(717126);var t=a.i(406115);a.s(["deleteLayout",()=>t.deleteLayout,"getAllLayouts",()=>t.getAllLayouts,"loadAsTealchart",()=>t.loadAsTealchart,"saveTealchartLayout",()=>t.saveTealchartLayout,"updateTealchartLayout",()=>t.updateTealchartLayout])}]);
+
+//# debugId=0c1d901d-6fc1-c027-5b1d-449a91456ba5

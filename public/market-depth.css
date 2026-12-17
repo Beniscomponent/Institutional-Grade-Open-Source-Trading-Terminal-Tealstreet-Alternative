@@ -1,0 +1,36 @@
+/* Liquidity tools share the terminal palette and keep native canvas hit targets. */
+.schizo-measured-liquidity{display:block;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box}
+.schizo-orderbook,.schizo-dom,.schizo-depth-chart{min-width:0;min-height:0;overflow:hidden;container-type:inline-size;color:var(--st-ink,var(--foreground));background:var(--st-surface,var(--background));font-variant-numeric:tabular-nums}
+.schizo-book-balance{height:36px;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:5px 9px 10px;gap:12px;border-bottom:1px solid var(--st-border,var(--card-border));background:linear-gradient(90deg,color-mix(in srgb,var(--buy-color) 5%,transparent),transparent 48%,color-mix(in srgb,var(--sell-color) 5%,transparent))}
+.schizo-book-side{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.schizo-book-side span{font-size:8px;text-transform:uppercase;letter-spacing:.075em;color:var(--st-muted,var(--foreground))}
+.schizo-book-side strong{font-size:11px;font-weight:650;color:var(--buy-color)}
+.schizo-book-side.is-ask{justify-content:flex-end}.schizo-book-side.is-ask strong{color:var(--sell-color)}
+.schizo-book-balance-track{position:absolute;bottom:5px;left:9px;right:9px;display:flex;gap:2px;height:3px;overflow:hidden;border-radius:3px}
+.schizo-book-balance-track i:first-child{background:var(--buy-color)}.schizo-book-balance-track i:last-child{background:var(--sell-color)}
+.schizo-orderbook>hr,.schizo-dom>hr{display:none}
+.schizo-orderbook [class*="__header"]{box-sizing:border-box;min-width:0;border-color:var(--st-border,var(--card-border));font-size:9px}
+.schizo-orderbook [class*="__headerColumnLeft"],.schizo-orderbook [class*="__headerColumnRight"]{padding:0 8px;text-transform:uppercase;letter-spacing:.08em;font-size:8px;font-weight:650}
+.schizo-orderbook [class*="__headerCenter"]{gap:8px;min-width:0}
+.schizo-orderbook [class*="__lastTradeWrapper"]{font-size:12px;font-weight:650;white-space:nowrap}
+.schizo-orderbook [class*="__markPriceWrapper"]{font-size:10px;opacity:.8;white-space:nowrap}
+.schizo-orderbook [class*="__header"]:has(>[class*="__headerColumn"]):not(:has(>[class*="__headerColumnLeft"])){color:var(--st-muted,var(--foreground));font-size:8px;text-transform:uppercase;letter-spacing:.035em;border-bottom:1px solid var(--st-border,var(--card-border))}
+.schizo-orderbook [class*="__centerPriceOverlay"]{background:color-mix(in srgb,var(--st-raised,var(--background)) 93%,transparent);font-size:11px}
+.schizo-orderbook [class*="__scrollbarTrack"]{background:transparent;border-left:1px solid color-mix(in srgb,var(--st-border,var(--card-border)) 45%,transparent)}
+.schizo-orderbook [class*="__scrollbarThumb"]{border-radius:8px;background:color-mix(in srgb,var(--st-muted,var(--foreground)) 35%,transparent);border:2px solid transparent;background-clip:padding-box}
+.schizo-orderbook [class*="__scrollbarThumb"]:hover{background-color:color-mix(in srgb,var(--st-accent,var(--buy-color)) 65%,transparent)}
+.schizo-orderbook [class*="__scrollbarReset"]{border:1px solid var(--st-border,var(--card-border));border-radius:5px;background:var(--st-raised,var(--background));color:var(--st-ink,var(--foreground));padding:4px 8px;font-size:9px}
+.schizo-orderbook [class*="__volumeDeltaSection"]{border-top:1px solid var(--st-border,var(--card-border));padding-inline:8px}
+.schizo-depth-summary{height:44px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:5px 10px;border-bottom:1px solid var(--st-border,var(--card-border));background:linear-gradient(90deg,color-mix(in srgb,var(--buy-color) 4%,transparent),transparent 45%,color-mix(in srgb,var(--sell-color) 4%,transparent))}
+.schizo-depth-quote{display:grid;gap:1px;min-width:0}.schizo-depth-quote small,.schizo-dom-stat small{font-size:8px;line-height:12px;letter-spacing:.075em;text-transform:uppercase;color:var(--st-muted,var(--foreground));font-weight:500}
+.schizo-depth-quote strong{font-size:12px;line-height:16px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schizo-depth-quote.is-bid strong{color:var(--buy-color)}.schizo-depth-quote.is-ask strong{color:var(--sell-color)}
+.schizo-depth-quote.is-spread{text-align:center}.schizo-depth-quote.is-spread strong{font-size:10px;font-weight:500}.schizo-depth-quote.is-ask{text-align:right}
+.schizo-dom-summary{height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px;border-bottom:1px solid var(--st-border,var(--card-border));background:var(--st-surface,var(--background))}
+.schizo-dom-stat{display:grid;gap:0;min-width:0}.schizo-dom-stat strong{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:11px;line-height:15px;font-weight:600}.schizo-dom-stat.is-spread{margin-right:auto}
+.schizo-dom-ticks,.schizo-dom-notional{font-size:9px;color:var(--st-muted,var(--foreground));font-weight:400}.schizo-dom-notional{margin-left:3px}
+.schizo-dom-center{display:flex;align-items:center;justify-content:center;gap:5px;height:27px;padding:0 8px;border:1px solid var(--st-border,var(--card-border));border-radius:5px;background:var(--st-raised,var(--background));color:var(--st-muted,var(--foreground));font-family:inherit;font-size:9px;font-weight:500;cursor:pointer;flex-shrink:0}
+.schizo-dom-center:hover,.schizo-dom-center:focus-visible{color:var(--st-accent,var(--buy-color));border-color:var(--st-accent,var(--buy-color));outline-offset:2px}
+.schizo-dom>table{height:24px;table-layout:fixed;width:100%;border-collapse:collapse}.schizo-dom>table thead{height:24px}.schizo-dom>table th{height:24px;padding:0 2px;color:var(--st-muted,var(--foreground));font-size:8px;font-weight:500;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--st-border,var(--card-border))}
+.schizo-orderbook canvas,.schizo-dom canvas,.schizo-depth-chart canvas{display:block}
+@container (max-width:340px){.schizo-book-side{gap:4px}.schizo-book-side span{font-size:7px}.schizo-book-side strong{font-size:10px}.schizo-dom-summary{gap:8px}.schizo-dom-center{width:27px;padding:0}.schizo-dom-center>span,.schizo-dom-notional{display:none}.schizo-depth-summary{padding-inline:8px}.schizo-depth-quote strong{font-size:11px}}
