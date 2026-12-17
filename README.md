@@ -1,5 +1,7 @@
 # Institutional-Grade Open-Source Trading Terminal — Tealstreet Alternative
 
+> The terminal belongs to the people. Fork it. Improve it. Keep it open. Hey Tealstreet, the close button is for positions.
+
 **Schizo Terminal Local** brings charts, order flow, execution, risk controls and trade review together in a desktop workspace. Create a local profile and run the app on your own computer. No Auth0 account, rented server or hosted Schizo login is required.
 
 [Website](https://schizo.pro/) · [Try the browser demo](https://schizo.pro/demo) · [Documentation](https://schizo.pro/docs) · [License](LICENSE)
