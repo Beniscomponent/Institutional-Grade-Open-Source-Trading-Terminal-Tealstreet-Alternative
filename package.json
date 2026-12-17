@@ -2,7 +2,7 @@
   "name": "schizo-terminal-local",
   "version": "0.6.3",
   "main": "electron/main.cjs",
-  "author": "Schizo Terminal <Beniscomponent@users.noreply.github.com>",
+  "author": "Schizo Terminal <343570279+GreenComponentovich@users.noreply.github.com>",
   "private": true,
   "type": "module",
   "description": "Institutional-Grade Open-Source Trading Terminal",
@@ -26,5 +26,5 @@
   },
   "license": "AGPL-3.0-only",
   "homepage": "https://schizo.pro/",
-  "repository": "github:Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative"
+  "repository": "github:GreenComponentovich/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative"
 }
