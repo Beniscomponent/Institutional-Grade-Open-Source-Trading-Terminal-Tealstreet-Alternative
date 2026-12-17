@@ -16,7 +16,7 @@ Pick the build for your computer. Each download includes the desktop app and loc
 | Debian or Ubuntu · x64 | [Debian package (.deb)](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest/download/Schizo-Terminal-Local-Linux-x64.deb) | Open the package with your software installer. |
 | Linux · x64 | [Portable AppImage](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest/download/Schizo-Terminal-Local-Linux-x64.AppImage) | Mark the file as executable in Properties, then launch it. |
 
-[All releases](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases) · [SHA-256 checksums](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest/download/SHA256SUMS.txt)
+[View first-launch tests for v0.6.3](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/actions/runs/50104122784) · [All releases](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases) · [SHA-256 checksums](https://github.com/Beniscomponent/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest/download/SHA256SUMS.txt)
 
 **Signing status** — The Windows installer is unsigned. The Mac builds use ad hoc signatures and have no Apple notarization. Your system may warn you or block the app. The SHA-256 file can help you check that your download matches the release. It does not establish publisher identity.
 
@@ -41,14 +41,41 @@ The app runs a local server on `127.0.0.1:4364` while it is open. Close any othe
 
 ## What runs locally
 
-| Area | Behavior |
-| --- | --- |
-| Workspace | Arrange charts, a market list, order books, trades, liquidations and news. Settings and layouts stay on this computer. |
-| Exchange connections | Add your own keys under **Account → API Keys**. Live prices, news and exchange requests require internet access. The desktop gateway runs locally. |
-| Risk | Choose Top 50 or Top 100 crypto by market cap, hide legacy markets independently and set a maximum number of open derivatives positions per account. These controls start off. |
-| Journal and Analytics | Review records stored on this device. Importing exchange history requires a configured account. |
+The desktop app opens a workspace on your computer. A small server starts with the app, listens on `127.0.0.1:4364`, and shuts down when you quit. You can create a profile, change your layout and review saved records without signing in to schizo.pro. The desktop and browser editions have separate profiles.
 
-Risk controls apply to new entries made through this installation. They do not cancel existing orders or govern other clients. Use reduce-only orders or the position close action to exit a restricted market. Ranking filters use [CoinGecko](https://docs.coingecko.com/reference/coins-markets) and match exchange base symbols. Assets with the same ticker may be ambiguous. If no usable ranking is available, new crypto entries pause while the filter is enabled.
+### Workspace and market data
+
+| Module | On your computer | When a connection is needed |
+| --- | --- | --- |
+| Charts and layouts | Arrange panels, switch timeframes, draw on charts and save layouts. | The selected exchange supplies candle history and new prices. |
+| Markets and ticker selector | Search, sort, filter and pin symbols. Hide Spot in Markets without changing the ticker selector. | The exchange supplies available instruments, prices, funding and volume. |
+| Order book, Trades and Liquidations | Display depth, group price levels and filter incoming trades by size. | The display needs a live feed. A quiet or disconnected panel does not guarantee that no trades occurred. |
+| News and calendar | Filter headlines and review events beside the chart. | External providers supply fresh headlines, event times and results. |
+| Journal and Analytics | Review saved closes, compare entry and exit fills, write notes and inspect performance by date. | Importing new account history requires an exchange connection. Some review charts also need historical prices. |
+
+### Accounts, orders and balances
+
+Use a local profile for your saved workspace and connections. Exchange connections, settings, imported journal records and equity samples are saved on this computer. The local server stores account data in an encrypted file. See [Profiles and updates](#profiles-and-updates) for the folder and key storage on each operating system.
+
+When you submit an order, the terminal checks the active account and its risk rules. The local gateway routes requests to the selected exchange using this computer’s network connection. The exchange decides whether to accept the order and reports fills, positions and balances. Order types and account modes vary by exchange.
+
+**Closing the app does not close your positions.** An order already accepted by the exchange can still fill while the terminal is closed. Local monitoring and any remaining steps of a strategy running on your computer stop when you quit. After a disconnect, check open orders and positions directly on the exchange before resubmitting.
+
+### Risk controls
+
+The following controls start off. They apply to entries submitted through this installation. They cannot enforce a limit on orders placed through a different app or directly on an exchange.
+
+| Setting | What changes |
+| --- | --- |
+| **Top 50 or Top 100 crypto** | Choose one global market-cap range across connected accounts. Markets outside it disappear from the market list and selector, and the terminal blocks new entries in them. Multiple contracts for the same coin can appear. |
+| **Hide legacy markets** | Independently hide stock, ETF, index, commodity and foreign-exchange contracts and block new entries in those markets. |
+| **Maximum open positions** | Set a limit per derivatives account. A pending entry for a new position reserves a slot. Spot balances do not count. In hedge mode, long and short legs can occupy separate slots. |
+
+For example, with a limit of **one** and an open BTC position, you can reduce or close BTC. A new ETH entry is blocked until the slot is free. Adding to an existing position can still increase its size. The count limit does not cap the amount at risk.
+
+Turning a filter on leaves existing positions and orders in place. You can still use **Close**, submit a reduce-only exit or cancel a pending order. These actions require a working exchange connection.
+
+With a ranking filter enabled, the local server requests public market-cap data from [CoinGecko](https://docs.coingecko.com/reference/coins-markets) about every 15 minutes. The request contains no account details. Matching uses base symbols, so identical tickers can be ambiguous. If the list is missing or at least six hours old, the terminal pauses new crypto entries until it has a usable ranking or you switch the filter off.
 
 ## Profiles and updates
 
