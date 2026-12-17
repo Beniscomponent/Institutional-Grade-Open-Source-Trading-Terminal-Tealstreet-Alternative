@@ -37,11 +37,15 @@ Run the appropriate command in the download folder, replacing the file name with
 2. For simulated orders, open the [browser demo](https://schizo.pro/demo). **The desktop app can place real orders** when you connect a trading account.
 3. To connect an exchange, go to **Account → API Keys → Add Account**. Keep your credentials private. Check the selected account and risk limits before placing an order.
 
-The app runs a local server on `127.0.0.1:4364` while it is open. Close any other running copy before launching it. Prices, news and exchange connections need internet access.
+If the app reports that port `4364` is in use, check whether another copy of Schizo Terminal Local is already running.
 
 ## What runs locally
 
-The desktop app opens a workspace on your computer. A small server starts with the app, listens on `127.0.0.1:4364`, and shuts down when you quit. You can create a profile, change your layout and review saved records without signing in to schizo.pro. The desktop and browser editions have separate profiles.
+The desktop app starts a small server on `127.0.0.1:4364`. This address points back to your own computer. The app starts and stops the server for you. Your desktop profile is separate from your schizo.pro login. The local edition leaves out Schizo Chat and online presence.
+
+- **Offline** — You can sign in to your local profile, rearrange panels and review trades you already imported. A chart may be empty until it can fetch its candles.
+- **Online without exchange keys** — Open BTCUSDT, put the order book beside the chart and filter the Trades feed by size. You can follow public market activity without sharing account credentials.
+- **Online with an exchange account** — Connect an account to see its balances, open positions and orders. What you can do depends on the permissions you gave the key. An account with trading permission can place real orders.
 
 ### Workspace and market data
 
@@ -59,7 +63,7 @@ Use a local profile for your saved workspace and connections. Exchange connectio
 
 When you submit an order, the terminal checks the active account and its risk rules. The local gateway routes requests to the selected exchange using this computer’s network connection. The exchange decides whether to accept the order and reports fills, positions and balances. Order types and account modes vary by exchange.
 
-**Closing the app does not close your positions.** An order already accepted by the exchange can still fill while the terminal is closed. Local monitoring and any remaining steps of a strategy running on your computer stop when you quit. After a disconnect, check open orders and positions directly on the exchange before resubmitting.
+**Closing the app does not close your positions.** Suppose you place a limit order and quit after the exchange confirms it. The exchange can still fill that order. If a strategy on your computer was scheduled to send a second order later, quitting stops that local step. If you lose the connection before you see a confirmation, check the exchange’s open orders, fills and positions before submitting again.
 
 ### Risk controls
 
@@ -87,7 +91,7 @@ Install an update over the previous version with the app closed. Keep a backup b
 | macOS | `~/Library/Application Support/SchizoTerminal-Local-Fork` |
 | Linux | `$XDG_CONFIG_HOME/SchizoTerminal-Local-Fork` or `~/.config/SchizoTerminal-Local-Fork` |
 
-Windows protects the store key with the current Windows user's credentials. On macOS and Linux the store key is a local file. Protect access to the whole profile folder. Never post vault files, credentials or private logs in issues.
+The desktop app saves encrypted account data in `vault/state.enc` inside the profile folder. It needs `vault/machine-key` to read that data. Windows protects the key for the current Windows user. On macOS and Linux the key is a file stored alongside the encrypted data. Protect the entire profile folder and any backups. Copying `state.enc` alone is insufficient for recovery. Never post vault files, credentials or private logs in issues.
 
 ## Run from source
 
