@@ -20,6 +20,7 @@ async function publicJson(url,options){
  return response.json();
 }
 await Promise.all([
+ check('Bybit public tickers',async()=>{const value=await publicJson('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT');if(value.retCode!==0||!Number(value.result?.list?.[0]?.lastPrice))throw Error('Bybit ticker unavailable');return {status:200};}),
  check('Bybit public REST',async()=>{const value=await publicJson('https://api.bybit.com/v5/market/time');if(value.retCode!==0)throw Error('Bybit clock unavailable');return {status:200};}),
  check('Binance public REST',async()=>{const value=await publicJson('https://fapi.binance.com/fapi/v1/time');if(!Number.isFinite(value.serverTime))throw Error('Binance clock unavailable');return {status:200};}),
  check('Hyperliquid public REST',async()=>{const mids=await publicJson('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'allMids'})});const price=Number(mids.BTC);if(!Number.isFinite(price)||price<=0)throw Error('Hyperliquid BTC price unavailable');return {price};}),

@@ -85,7 +85,13 @@ With a ranking filter enabled, the local server requests public market-cap data 
 
 ## Profiles and updates
 
-Desktop updates are manual. Back up your profile, close the app and install the [latest release](https://github.com/GreenComponentovich/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest) over the previous version. If you use the portable AppImage, replace the AppImage file. The desktop profile is separate from the installation.
+Select the version beside **Window** to see your installed version, check for updates or open the release notes. The packaged app checks GitHub after startup and every 12 hours. You can turn checks off or opt into automatic downloads from the same menu. Downloads are verified against a signed release manifest. Installation always waits for your confirmation.
+
+- **Windows and AppImage** users can choose **Install and restart** after downloading.
+- **macOS and Debian** users can open the verified package from the app and finish in the system installer.
+- **Version 0.6.4 or earlier** needs a [one-time manual update](https://github.com/GreenComponentovich/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest). Close the app before replacing it. Source checkouts are updated through Git.
+
+Back up your profile before updating. The profile is separate from the installation. Closing the app pauses local monitoring and strategies. Orders and positions remain at the exchange.
 
 | Platform | Profile folder |
 | --- | --- |
@@ -94,6 +100,12 @@ Desktop updates are manual. Back up your profile, close the app and install the 
 | Linux | `$XDG_CONFIG_HOME/SchizoTerminal-Local-Fork` or `~/.config/SchizoTerminal-Local-Fork` |
 
 The desktop app saves encrypted account data in `vault/state.enc` inside the profile folder. It needs `vault/machine-key` to read that data. Windows protects the key for the current Windows user. On macOS and Linux the key is a file stored alongside the encrypted data. Protect the entire profile folder and any backups. Copying `state.enc` alone is insufficient for recovery. Never post vault files, credentials or private logs in issues.
+
+## Exchange integrations
+
+In **API Keys → Add Account**, the four available connectors appear first. Grey entries marked **In development** show the remaining primary adapters in the local catalogue. They cannot accept credentials or place trades through this picker.
+
+Contributors can start with the adapter metadata in the bundled terminal, the transport rules in [gateway.mjs](lib/gateway.mjs) and the [picker allowlist](lib/workspace-followups.mjs). Test public feeds, authentication, order validation, cancellation and position exits in a sandbox before enabling a connector. Changing the picker alone does not implement an exchange.
 
 ## Run from source
 
@@ -110,6 +122,10 @@ For backend development, `npm run server` serves [the local workspace](http://12
 - `npm test` checks temporary profiles, saved settings, risk limits and workspace routes.
 - `npm run check:public` checks public market feeds in a temporary profile without sending orders.
 - [Desktop builds](.github/workflows/desktop.yml) produce the installers and checksums. [Release verification](.github/workflows/verify-downloads.yml) downloads the published packages and checks first launch.
+
+### Publishing desktop updates
+
+The desktop workflow produces a draft and `SHA256SUMS.txt`. Verify the checksums against the five built installers. On the release signing machine, pass the Ed25519 private key as PEM on standard input to `node scripts/sign-desktop-update.mjs path/to/SHA256SUMS.txt`. Attach the generated `schizo-update.json` to that same draft before publishing. Keep the signing key outside the repository and app. Fork maintainers should use their own release URL and verification key in [update-release.cjs](electron/update-release.cjs).
 
 ## License
 

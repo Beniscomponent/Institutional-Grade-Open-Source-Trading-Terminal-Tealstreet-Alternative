@@ -24,6 +24,24 @@ for (const button of buttons) {
   });
 }
 if (bridge) {
+  const versionButton = document.querySelector('.version-button');
+  const installed = versionButton.querySelector('[data-installed]');
+  const message = versionButton.querySelector('[data-update-text]');
+  let timer;
+  function showVersion({version,status,available,progress}) {
+    clearTimeout(timer);
+    installed.textContent='v'+version;
+    const labels={checking:'Checking…',current:'Up to date',available:'Update',downloading:progress?progress+'%':'Downloading…',ready:'Install update',installing:'Installing…','download-error':'Retry','check-error':'Check failed'};
+    message.textContent=labels[status]||'';
+    versionButton.dataset.actionable=String(['ready','available','download-error'].includes(status));
+    versionButton.title='Schizo Terminal Local v'+version+(available?' · v'+available+' available':' · Check for updates');
+    versionButton.setAttribute('aria-label',versionButton.title);
+    versionButton.hidden=false;
+    if(status==='current'||status==='check-error')timer=setTimeout(()=>{message.textContent='';},4000);
+  }
+  versionButton.addEventListener('click',()=>bridge.openUpdateMenu(versionButton.getBoundingClientRect().left));
+  bridge.onUpdate(showVersion);
+  bridge.updateInfo().then(showVersion);
   bridge.onState(update);
   bridge.onMenuState(key => { for (const button of buttons) button.setAttribute('aria-expanded',String(button.dataset.menu === key)); });
   bridge.onActivate(key => activate(buttons.find(button => button.dataset.menu === key)));

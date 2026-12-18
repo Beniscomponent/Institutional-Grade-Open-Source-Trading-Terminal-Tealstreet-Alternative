@@ -1,6 +1,6 @@
 {
   "name": "schizo-terminal-local",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "main": "electron/main.cjs",
   "author": "Schizo Terminal <343570279+GreenComponentovich@users.noreply.github.com>",
   "private": true,

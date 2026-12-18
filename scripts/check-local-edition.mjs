@@ -111,6 +111,9 @@ try {
   const chunk = async name => (await request('/_next/static/immutable/chunks/'+name)).text();
   const shell = await chunk('1giv5g_07kp1s.js');
   assert.doesNotMatch(shell, /r_\.ChatLiveWorker|\.A\(107899\)/);
+  const picker = await chunk('1h4j5r5nc5nxu.js');
+  assert.ok(picker.includes('data-exchange-unavailable') && picker.includes('In development'));
+  assert.ok(!picker.includes('unfinishedExchangePreview'));
   const catalog = await chunk('09fi8b47cjm_-.js');
   assert.match(catalog, /chat:true,bots:/);
   assert.doesNotMatch(catalog, /\.A\(449051\)/);

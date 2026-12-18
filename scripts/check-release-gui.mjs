@@ -55,6 +55,18 @@ try{
    socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,returnByValue:true,awaitPromise:true}}));
   });
  }
+ const titlebar=await until('Desktop title bar',async()=>{
+   const targets=await(await fetch('http://127.0.0.1:9386/json/list')).json();
+   return targets.find(item=>item.url.startsWith('file:')&&item.url.endsWith('/electron/chrome.html'));
+ });
+ const pageSocket=socket;
+ socket=new WebSocket(titlebar.webSocketDebuggerUrl);await once(socket,'open');
+ try{
+   const version=await until('Desktop version',()=>evaluate("document.querySelector('.version-button:not([hidden]) [data-installed]')?.textContent"));
+   const source=JSON.parse((await import('node:fs')).readFileSync(new URL('../package.json',import.meta.url)));
+   assert.equal(version,'v'+source.version);
+   console.log('Desktop version control',version);
+ }finally{socket.close();socket=pageSocket;}
  await until('Registration form',()=>evaluate("Boolean(document.querySelector('#auth-form')?.elements.confirm)"));
  console.log('Visible account form in packaged app',health.version,process.platform,process.arch);
  assert.equal(await evaluate(`(()=>{
