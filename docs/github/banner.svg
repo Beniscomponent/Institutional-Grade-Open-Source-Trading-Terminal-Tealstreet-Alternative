@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 202" width="1200" height="202" role="img" aria-labelledby="title">
+  <title id="title">Schizo Terminal · Local edition</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".3">
+      <stop stop-color="#0a1319"/><stop offset="1" stop-color="#0a1d22"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#1c947d" stop-opacity=".26"/><stop offset="1" stop-color="#28ba96" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="66" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H66" fill="none" stroke="#8adfda" stroke-opacity=".18"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#0a141a"/><stop offset=".33" stop-color="#0a141a" stop-opacity=".98"/><stop offset=".63" stop-color="#0a141a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="panel"><rect width="1200" height="202" rx="19"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1200" height="202" fill="url(#surface)"/>
+    <ellipse cx="877" cy="113" rx="435" ry="190" fill="url(#haze)"/>
+    <rect width="1200" height="202" fill="url(#grid)"/>
+    <g fill="none">
+      <path stroke="#ad96fa" stroke-width="2" opacity=".8" d="M420 161 Q526 106 581 126 T689 135 T786 104 T880 118 T988 99 T1091 78 T1220 57"/>
+      <path stroke="#44dab6" stroke-width="2" opacity=".66" d="M400 147 Q454 137 487 131 T574 143 T656 133 T744 92 T810 106 T892 100 T978 60 T1064 78 T1168 44 L1220 42"/>
+    </g>
+    <g fill="none" stroke="#37dfb2">
+      <path d="M488 131V150M500 123V145M512 109V132M560 126V150M596 136V157M620 124V161M644 97V137M668 101V128M680 73V123M704 68V99M728 69V90M764 88V111M788 96V122M824 105V134M848 89V116M860 83V98M884 71V103M908 52V89M932 39V83M956 28V61M980 45V61M1004 53V76M1028 61V92M1052 63V92M1076 56V87M1100 45V75M1112 28V53M1136 27V63M1160 19V48M1184 34V47M1208 37V63M1220 35V52"/>
+      <path stroke-width="6" d="M488 141V138M500 138V127M512 127V120M560 142V135M596 155V146M620 152V128M644 132V105M668 116V113M680 113V82M704 93V71M728 88V76M764 104V96M788 119V108M824 126V108M848 112V96M860 96V87M884 94V79M908 84V64M932 71V45M956 53V38M980 57V49M1004 65V61M1028 85V73M1052 89V69M1076 77V66M1100 69V49M1112 49V39M1136 52V32M1160 41V28M1184 44V37M1208 53V44M1220 44V39"/>
+      <path stroke-width="7" opacity=".24" d="M488 203V192M500 203V188M512 203V184M560 203V186M596 203V184M620 203V178M644 203V171M668 203V187M680 203V167M704 203V180M728 203V184M764 203V187M788 203V180M824 203V184M848 203V181M860 203V190M884 203V181M908 203V173M932 203V174M956 203V179M980 203V191M1004 203V190M1028 203V179M1052 203V179M1076 203V182M1100 203V181M1112 203V182M1136 203V180M1160 203V182M1184 203V192M1208 203V187M1220 203V193"/>
+    </g>
+    <g fill="none" stroke="#ff667f">
+      <path d="M476 122V152M524 112V132M536 124V148M548 124V152M572 129V146M584 137V159M608 139V163M632 117V139M656 100V119M692 76V101M716 61V92M740 72V90M752 68V113M776 91V124M800 99V133M812 115V136M836 98V118M872 76V105M896 74V91M920 55V74M944 42V63M968 31V63M992 38V67M1016 56V94M1040 64V94M1064 66V89M1088 59V77M1124 31V54M1148 20V50M1172 22V49M1196 27V65"/>
+      <path stroke-width="6" d="M476 132V141M524 120V129M536 129V136M548 136V142M572 135V140M584 140V155M608 146V152M632 128V132M656 105V116M692 82V93M716 71V88M740 76V79M752 79V104M776 96V119M800 108V121M812 121V126M836 108V112M872 87V94M896 79V84M920 64V71M944 45V53M968 38V57M992 49V65M1016 61V85M1040 73V89M1064 69V77M1088 66V69M1124 39V52M1148 32V41M1172 28V44M1196 37V53"/>
+      <path stroke-width="7" opacity=".24" d="M476 203V184M524 203V186M536 203V190M548 203V184M572 203V191M584 203V186M608 203V189M632 203V187M656 203V187M692 203V186M716 203V177M740 203V195M752 203V170M776 203V178M800 203V182M812 203V191M836 203V188M872 203V184M896 203V192M920 203V186M944 203V192M968 203V179M992 203V177M1016 203V177M1040 203V179M1064 203V192M1088 203V192M1124 203V183M1148 203V182M1172 203V182M1196 203V178"/>
+    </g>
+    <rect width="1200" height="202" fill="url(#fade)"/>
+    <ellipse cx="120" cy="104" rx="248" ry="184" fill="url(#haze)"/>
+    <g transform="translate(55 43) scale(1.8)">
+      <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0c141b"/><path d="M14 20h34L22 32h26L14 44" fill="none" stroke="#26e0ba" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M39 43h11" stroke="#a994ff" stroke-width="5" stroke-linecap="round"/></svg><text x="78" y="30" fill="#e6f4f1" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700">Schizo</text><text x="80" y="52" fill="#26e0ba" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="5">TERMINAL</text>
+    </g>
+    <path d="M426 68v66" stroke="#355159"/>
+    <text x="459" y="108" fill="#afc9d0" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="4" font-weight="600">LOCAL</text>
+  </g>
+  <rect x=".75" y=".75" width="1198.5" height="200.5" rx="18.5" fill="none" stroke="#2b4148" stroke-width="1.5"/>
+</svg>

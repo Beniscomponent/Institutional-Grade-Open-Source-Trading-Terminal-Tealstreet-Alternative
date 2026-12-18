@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 54" width="158" height="54" role="img" aria-labelledby="title">
+  <title id="title">Download for macOS · Apple silicon · DMG</title>
+  <rect x=".5" y=".5" width="157" height="53" rx="9" fill="#102126" stroke="#295954"/>
+  <g transform="translate(13 17)" fill="none" stroke="#51e4c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 1v12m-5-5 5 5 5-5M2 14v3q0 2 2 2h12q2 0 2-2v-3"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="43" y="23" fill="#f0fafb" font-weight="bold" font-size="15">macOS</text>
+    <text x="43" y="40" fill="#a6c2c9" font-size="11">Apple silicon · DMG</text>
+  </g>
+</svg>
