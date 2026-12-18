@@ -68,6 +68,16 @@ try{
  })()`),true);
  await until('Workspace',()=>evaluate(`location.pathname==='/trade'&&['Journal','Analytics','Markets','Open Positions'].every(label=>document.body.innerText.includes(label))`));
  assert.equal(await evaluate("Boolean(document.querySelector('.schizo-risk-launch')) && !document.body.innerText.includes('Schizo Chat')"),true);
+ const layout=await until('Responsive workspace grid',()=>evaluate(`(()=>{
+  const grid=document.querySelector('.react-grid-layout');
+  if(!grid?.offsetWidth)return false;
+  const panels=[...grid.querySelectorAll(':scope > .react-grid-item')];
+  if(panels.length<2)return false;
+  const columns=new Set(panels.map(panel=>Math.round(panel.getBoundingClientRect().x))).size;
+  if(grid.offsetWidth>=1000 && columns<2)return false;
+  return {width:grid.offsetWidth,columns,panels:panels.length};
+ })()`));
+ console.log('Packaged grid',layout);
  console.log('Workspace, Markets, Open Positions, Risk, Journal and Analytics present. No orders sent.');
 }finally{
  socket?.close();

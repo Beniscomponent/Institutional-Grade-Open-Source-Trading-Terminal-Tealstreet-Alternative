@@ -29,6 +29,9 @@ function attachWindowChrome({window, WebContentsView, Menu, ipcMain, origin, pla
   const chromeFile = path.join(__dirname,'chrome.html');
   const chromeURL = pathToFileURL(chromeFile).href;
   const view = new WebContentsView({webPreferences:{
+    // Scale the terminal viewport, including charts and pointer coordinates.
+    // Keep the native title bar and menus at the system scale.
+    zoomFactor:0.8,
     preload:path.join(__dirname,'terminal-preload.cjs'),
     nodeIntegration:false, contextIsolation:true, sandbox:true, backgroundThrottling:false
   }});
@@ -75,13 +78,22 @@ function attachWindowChrome({window, WebContentsView, Menu, ipcMain, origin, pla
   const open = (event, request) => {
     if (trustedFrame(event,chrome,chromeURL,true)) showMenu(request?.key,request?.x);
   };
+  let canStyleOverlay = platform !== 'darwin' && typeof window.setTitleBarOverlay === 'function';
   const theme = (event, value) => {
     if (!trustedFrame(event,terminal,origin)) return;
     const next = normalizePalette(value);
     if (!next || JSON.stringify(next) === JSON.stringify(palette)) return;
     palette = next;
     window.setBackgroundColor(palette.background);
-    if (platform !== 'darwin') window.setTitleBarOverlay({color:palette.background,symbolColor:palette.foreground,height:HEIGHT});
+    if (canStyleOverlay) {
+      try {
+        window.setTitleBarOverlay({color:palette.background,symbolColor:palette.foreground,height:HEIGHT});
+      } catch (error) {
+        // Electron exposes this method even on windows created without an overlay.
+        if (error?.message !== 'Titlebar overlay is not enabled') throw error;
+        canStyleOverlay = false;
+      }
+    }
     send('schizo-chrome:state',state());
   };
   const focus = () => send('schizo-chrome:state',state());
