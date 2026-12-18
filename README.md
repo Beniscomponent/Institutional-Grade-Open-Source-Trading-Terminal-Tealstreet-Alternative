@@ -2,7 +2,7 @@
 
 **Schizo Terminal Local** brings charts, order flow, execution, risk controls and trade review together in a desktop workspace. Create a local profile and run the app on your own computer. No Auth0 account, rented server or hosted Schizo login is required.
 
-[Website](https://schizo.pro/) · [Try the browser demo](https://schizo.pro/demo) · [Documentation](https://schizo.pro/docs) · [License](LICENSE)
+[Website](https://schizo.pro/) · [Try the browser demo](https://schizo.pro/demo) · [Screenshots](#screenshots) · [Documentation](https://schizo.pro/docs) · [License](LICENSE)
 
 ## Download Schizo Terminal Local
 
@@ -32,6 +32,23 @@ Run the appropriate command in the download folder, replacing the file name with
 - Linux — `sha256sum Schizo-Terminal-Local-Linux-x64.deb`
 
 </details>
+
+## Screenshots
+
+Select any image to open it at full resolution.
+
+[![NVDAUSDT workspace with a four-hour chart, market depth, order entry, ticker trades and liquidations](docs/screenshots/workspace.png)](docs/screenshots/workspace.png)
+
+**Trading workspace** · The standard desktop layout shows depth above the chart and trade execution on the right. The local edition omits Schizo Chat and online presence.
+
+| Markets and order flow | Risk controls |
+| --- | --- |
+| [![Markets, margin, open orders, liquidations, news and an S&P 500 chart](docs/screenshots/markets-and-order-flow.png)](docs/screenshots/markets-and-order-flow.png) | [![Risk panel with maximum open positions, Top 50 and Top 100 crypto filters and a switch for traditional markets](docs/screenshots/risk-controls.png)](docs/screenshots/risk-controls.png) |
+| Follow fills and liquidations alongside your watchlist and margin. | Set a position limit per account and choose which markets to trade. |
+
+**Trading Journal** · The built-in sample workspace shows 126 fictional trades. All figures below are illustrative.
+
+[![Trading Journal sample showing net P&L, win rate, profit factor, fees and cumulative closed P&L](docs/screenshots/trading-journal.png)](docs/screenshots/trading-journal.png)
 
 ## First launch
 
