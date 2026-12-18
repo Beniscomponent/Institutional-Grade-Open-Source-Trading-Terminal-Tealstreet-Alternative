@@ -57,7 +57,7 @@ const server=http.createServer(async(req,res)=>{
   const context=auth.resolve(req),relative=decodeURIComponent(url.pathname).replace(/^\/+/, '');
   if(relative==='community'||relative.startsWith('community/'))return json(res,{error:'Not found'},404);
   if(url.pathname.startsWith('/__local/auth0/')||['/auth/callback','/auth/link'].includes(url.pathname))return json(res,{error:'This edition uses local accounts'},404);
-  if((url.pathname==='/software-downloads.json'||/\.(js|mjs|ts|css|woff2?|ttf|png|jpe?g|svg|ico|wasm|wav)$/.test(url.pathname))&&url.pathname!=='/__local/network-config.js'){
+  if(/\.(js|mjs|ts|css|woff2?|ttf|png|jpe?g|svg|ico|wasm|wav)$/.test(url.pathname)&&url.pathname!=='/__local/network-config.js'){
    if(await staticFile(res,relative,context))return;res.writeHead(404);res.end('Asset not recovered');return;
   }
   if(!context){if(url.pathname.startsWith('/api/')||url.pathname.startsWith('/__'))return json(res,{error:'Sign in required'},401);res.writeHead(302,{Location:'/auth/login','Cache-Control':'no-store'});res.end();return;}

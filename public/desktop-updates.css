@@ -1,0 +1,32 @@
+.schizo-update-control { display:none; }
+html[data-desktop-update] .schizo-update-control {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:29px; height:29px; margin:0 4px; cursor:pointer;
+  border:1px solid var(--st-border); border-radius:6px;
+  background:var(--st-raised); color:var(--st-muted);
+}
+html[data-desktop-update] .schizo-update-control:hover {
+  border-color:var(--st-accent); color:var(--st-accent);
+}
+.schizo-update-control:focus-visible { outline:2px solid var(--st-accent); outline-offset:2px; }
+html[data-update-available] .schizo-update-control {
+  color:var(--st-accent);
+  border-color:color-mix(in srgb,var(--st-accent) 52%,var(--st-border));
+  background:color-mix(in srgb,var(--st-accent) 9%,var(--st-raised));
+  box-shadow:0 0 10px color-mix(in srgb,var(--st-accent) 21%,transparent);
+}
+html[data-update-available] .schizo-update-control::after {
+  content:""; position:absolute; right:-2px; top:-2px; width:6px; height:6px;
+  border-radius:50%; background:var(--st-accent);
+  box-shadow:0 0 0 2px var(--st-raised), 0 0 6px var(--st-accent);
+}
+html[data-desktop-update="downloading"] .schizo-update-control::before {
+  content:""; position:absolute; left:3px; right:3px; bottom:2px; height:2px;
+  transform-origin:left; transform:scaleX(var(--update-progress,0)); background:currentColor;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .schizo-update-control { transition:background-color .18s, border-color .18s, color .18s, box-shadow .18s; }
+}
+@media (forced-colors:active) {
+  html[data-update-available] .schizo-update-control::after { background:Highlight; forced-color-adjust:none; }
+}

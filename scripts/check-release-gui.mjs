@@ -62,10 +62,10 @@ try{
  const pageSocket=socket;
  socket=new WebSocket(titlebar.webSocketDebuggerUrl);await once(socket,'open');
  try{
-   const version=await until('Desktop version',()=>evaluate("document.querySelector('.update-button:not([hidden])') && !document.querySelector('[data-installed]')?.closest('button,a,[role=button]') && document.querySelector('[data-installed]')?.textContent"));
+   const version=await until('Desktop version',()=>evaluate("!document.querySelector('.update-button') && !document.querySelector('[data-installed]')?.closest('button,a,[role=button]') && document.querySelector('[data-installed]')?.textContent"));
    const source=JSON.parse((await import('node:fs')).readFileSync(new URL('../package.json',import.meta.url)));
    assert.equal(version,'v'+source.version);
-   console.log('Desktop version and separate update control',version);
+   console.log('Desktop version label',version);
  }finally{socket.close();socket=pageSocket;}
  await until('Registration form',()=>evaluate("Boolean(document.querySelector('#auth-form')?.elements.confirm)"));
  console.log('Visible account form in packaged app',health.version,process.platform,process.arch);
@@ -80,6 +80,9 @@ try{
  })()`),true);
  await until('Workspace',()=>evaluate(`location.pathname==='/trade'&&['Journal','Analytics','Markets','Open Positions'].every(label=>document.body.innerText.includes(label))`));
  assert.equal(await evaluate("Boolean(document.querySelector('.schizo-risk-launch')) && !document.body.innerText.includes('Schizo Chat')"),true);
+ await until('Workspace update menu',()=>evaluate(`document.querySelectorAll('.schizo-update-control').length===1 &&
+   document.querySelector('.schizo-update-control[aria-haspopup="menu"]').offsetWidth>0 &&
+   !document.querySelector('.schizo-download-control') && !window.__schizoDownloads`));
  const layout=await until('Responsive workspace grid',()=>evaluate(`(()=>{
   const grid=document.querySelector('.react-grid-layout');
   if(!grid?.offsetWidth)return false;

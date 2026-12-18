@@ -68,7 +68,7 @@ function runAfterClose({app,window,terminal,launch,cancel}){
   try{window.close();}catch(error){disarm();throw error;}
 }
 
-function attachDesktopUpdates({app,window,terminal,Menu,ipcMain,dialog,shell}){
+function attachDesktopUpdates({app,window,origin,terminal,Menu,ipcMain,dialog,shell}){
   const {version}=require('../package.json');
   const appImage=process.platform==='linux'?process.env.APPIMAGE:null;
   const target=app.isPackaged?release.packageFor(process.platform,process.arch,appImage):null;
@@ -87,8 +87,10 @@ function attachDesktopUpdates({app,window,terminal,Menu,ipcMain,dialog,shell}){
       fs.writeFileSync(preferences,JSON.stringify({automatic,autoDownload}),{mode:0o600});
     }catch{dialog.showErrorBox('Update settings','Could not save this preference. It applies until you close the app.');}
   }
+  const workspace=event=>trustedFrame(event,terminal,origin)&&new URL(event.senderFrame.url).pathname==='/trade';
   const manager=updater({version,target,folder,notify:state=>{
-    if(!closed&&!chrome.isDestroyed()&&chrome.getURL()===url)chrome.send('schizo-chrome:update-state',state);
+    if(!closed&&!terminal.isDestroyed()&&terminal.getURL().startsWith(origin+'/trade'))
+      terminal.send('schizo-chrome:update-state',state);
   }});
   const check=()=>{if(target&&automatic&&!closed)void manager.check(autoDownload,true);};
   const first=setTimeout(check,45000),periodic=setInterval(check,12*60*60*1000);
@@ -132,15 +134,15 @@ function attachDesktopUpdates({app,window,terminal,Menu,ipcMain,dialog,shell}){
       child.unref();
     }});
   }
-  function openMenu(event,x){
-    if(!trustedFrame(event,chrome,url,true)||!Number.isFinite(x))return;
+  function openMenu(event,right,bottom){
+    if(!workspace(event)||!Number.isFinite(right)||!Number.isFinite(bottom))return;
     const {status,available,progress}=manager.state();
     const items=[{label:'Schizo Terminal Local   v'+version,enabled:false},{type:'separator'}];
     if(!target)items.push({label:'Updates require a supported desktop installation',enabled:false});
     else if(status==='downloading')items.push({label:'Downloading v'+available+'   '+progress+'%',enabled:false},{label:'Cancel download',click:manager.cancel});
     else if(status==='ready')items.push({label:'Install v'+available+(restart?' and restart':'…'),click:()=>manager.install(confirm,launch)});
     else if(status==='available'||status==='download-error'){
-      if(status==='download-error')items.push({label:'Update failed. Try again or use Releases.',enabled:false});
+      if(status==='download-error')items.push({label:'Update failed. Try downloading again.',enabled:false});
       items.push({label:'Download v'+available,click:()=>manager.fetchInstaller()},{label:'Check again',click:()=>manager.check()});
     }else if(['checking','confirming','installing'].includes(status))items.push({label:status==='checking'?'Checking for updates…':'Preparing update…',enabled:false});
     else{
@@ -151,11 +153,14 @@ function attachDesktopUpdates({app,window,terminal,Menu,ipcMain,dialog,shell}){
     if(target)items.push({type:'separator'},
       {label:'Check automatically',type:'checkbox',checked:automatic,click:item=>{automatic=item.checked;saveSettings();if(automatic)check();}},
       {label:'Download updates automatically',type:'checkbox',enabled:automatic,checked:autoDownload,click:item=>{autoDownload=item.checked;saveSettings();if(autoDownload)check();}});
-    items.push({type:'separator'},{label:'Releases on GitHub ↗',click:()=>shell.openExternal(release.releases).catch(()=>{})});
-    Menu.buildFromTemplate(items).popup({window,x:Math.max(0,Math.min(Math.round(x),window.getContentSize()[0]-90)),y:HEIGHT});
+    // Bounds from the scaled terminal are CSS pixels. The native menu uses window coordinates.
+    const [width,height]=window.getContentSize(),zoom=terminal.getZoomFactor();
+    const x=Math.max(0,Math.min(Math.round(right*zoom)-245,width-260));
+    const y=Math.max(HEIGHT,Math.min(HEIGHT+Math.round(bottom*zoom)+5,height-1));
+    Menu.buildFromTemplate(items).popup({window,x,y});
   }
   const initial=event=>{
-    if(!trustedFrame(event,chrome,url,true))throw Error('Untrusted title bar');
+    if(!trustedFrame(event,chrome,url,true)&&!workspace(event))throw Error('Untrusted update request');
     return manager.state();
   };
   ipcMain.handle('schizo-chrome:update-info',initial);

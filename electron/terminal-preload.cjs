@@ -1,4 +1,46 @@
 const {ipcRenderer} = require('electron');
+// Only the local workspace receives update status. No install or IPC API is exposed to page scripts.
+if (location.pathname === '/trade' && process.isMainFrame) {
+  const selector = '.schizo-update-control';
+  let description = 'Updates';
+  function describe(button) {
+    if (!button || button.title === description) return;
+    button.title = description;
+    button.setAttribute('aria-label',description);
+  }
+  function render({status,available,progress,background}) {
+    const root = document.documentElement;
+    root.dataset.desktopUpdate = status;
+    root.toggleAttribute('data-update-available', !!available);
+    if (status === 'downloading') root.style.setProperty('--update-progress',String(progress/100));
+    else root.style.removeProperty('--update-progress');
+    const labels = {
+      checking:'Checking for updates…', current:'Up to date', 'check-error':'Check for updates again',
+      available:'Update available · v'+available, downloading:'Downloading v'+available+' · '+progress+'%',
+      ready:'Install update · v'+available, 'download-error':'Retry update · v'+available,
+      confirming:'Confirm update', installing:'Installing update…'
+    };
+    description = background && !available ? 'Updates' : labels[status] || 'Updates';
+    describe(document.querySelector(selector));
+  }
+  window.addEventListener('DOMContentLoaded',() => {
+    ipcRenderer.on('schizo-chrome:update-state',(_event,state) => render(state));
+    ipcRenderer.invoke('schizo-chrome:update-info').then(render).catch(() => {});
+  },{once:true});
+  // The workspace can remount its header when switching layouts.
+  for (const type of ['pointerover','focusin']) {
+    document.addEventListener(type,e => describe(e.target.closest?.(selector)),true);
+  }
+  document.addEventListener('click',event => {
+    const button = event.target.closest?.(selector);
+    if (!event.isTrusted || !button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const {right,bottom} = button.getBoundingClientRect();
+    ipcRenderer.send('schizo-chrome:update-menu',right,bottom);
+  },true);
+}
+
 // Observe only public theme colors. Nothing is exposed in the terminal's main world.
 window.addEventListener('DOMContentLoaded',() => {
   const probe = document.createElement('span');

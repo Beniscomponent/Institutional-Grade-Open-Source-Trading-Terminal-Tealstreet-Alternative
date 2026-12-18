@@ -85,7 +85,7 @@ With a ranking filter enabled, the local server requests public market-cap data 
 
 ## Profiles and updates
 
-Your version appears beside **Window**. Select the download icon on the right of the title bar to check for updates or open the release notes. The packaged app checks GitHub after startup and every 12 hours. You can turn checks off or opt into automatic downloads from the same menu. Downloads are verified against a signed release manifest. Installation always waits for your confirmation.
+Your version appears beside **Window**. Select **Updates** (the arrow beside your profile) to check for a new version or install it. A small dot and a soft glow appear on the arrow when an update is available. The packaged app checks GitHub after startup and every 12 hours. You can turn checks off or opt into automatic downloads from the same menu. Downloads are verified against a signed release manifest. Installation always waits for your confirmation.
 
 - **Windows and AppImage** users can choose **Install and restart** after downloading.
 - **macOS and Debian** users can open the verified package from the app and finish in the system installer.

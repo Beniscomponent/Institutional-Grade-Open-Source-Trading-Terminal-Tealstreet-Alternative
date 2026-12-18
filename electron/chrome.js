@@ -24,24 +24,7 @@ for (const button of buttons) {
   });
 }
 if (bridge) {
-  const updateButton = document.querySelector('.update-button');
-  const installed = document.querySelector('[data-installed]');
-  const message = updateButton.querySelector('[data-update-text]');
-  let timer;
-  function showVersion({version,status,available,progress,background}) {
-    clearTimeout(timer);
-    installed.textContent='v'+version;
-    const labels={checking:'Checking…',current:'Up to date',available:'Update',downloading:progress?progress+'%':'Downloading…',ready:'Install update',installing:'Installing…','download-error':'Retry','check-error':'Check failed'};
-    message.textContent=background && !available ? '' : labels[status]||'';
-    updateButton.dataset.actionable=String(['ready','available','download-error'].includes(status));
-    updateButton.title=available?'Update to v'+available:'Check for updates';
-    updateButton.setAttribute('aria-label',updateButton.title);
-    updateButton.hidden=false;
-    if(status==='current'||status==='check-error')timer=setTimeout(()=>{message.textContent='';},4000);
-  }
-  updateButton.addEventListener('click',()=>bridge.openUpdateMenu(updateButton.getBoundingClientRect().left));
-  bridge.onUpdate(showVersion);
-  bridge.updateInfo().then(showVersion);
+  bridge.updateInfo().then(({version}) => { document.querySelector('[data-installed]').textContent = 'v'+version; });
   bridge.onState(update);
   bridge.onMenuState(key => { for (const button of buttons) button.setAttribute('aria-expanded',String(button.dataset.menu === key)); });
   bridge.onActivate(key => activate(buttons.find(button => button.dataset.menu === key)));

@@ -39,7 +39,17 @@ jobs:
           url="https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
           curl -fsSL --retry 3 "$url/$file" -o "$file"
           curl -fsSL --retry 3 "$url/SHA256SUMS.txt" -o SHA256SUMS.txt
-          node -e 'const fs=require("fs"),file=process.argv[1],hash=require("crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");require("assert")(fs.readFileSync("SHA256SUMS.txt","utf8").includes(hash+"  "+file));console.log(file,hash)' "$file"
+          node --input-type=module - "$file" <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import release from './electron/update-release.cjs';
+          const file = process.argv[2];
+          const offer = await release.latest(file);
+          assert.equal(offer.version, JSON.parse(fs.readFileSync('package.json','utf8')).version);
+          assert.ok(fs.readFileSync('SHA256SUMS.txt','utf8').split(/\r?\n/).includes(offer.sha256+'  '+file));
+          await release.verifyFile(file,offer);
+          console.log('Verified signed update',offer.version,file,offer.sha256);
+          NODE
       - name: Install Windows build and open workspace
         if: runner.os == 'Windows'
         shell: pwsh

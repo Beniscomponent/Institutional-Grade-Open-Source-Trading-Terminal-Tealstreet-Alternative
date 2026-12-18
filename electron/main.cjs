@@ -43,7 +43,7 @@ app.whenReady().then(async()=>{
  const window=new BrowserWindow({title:'Schizo Terminal Local',icon:path.join(root,'public/static/schizo',process.platform==='win32'?'icon.ico':'icon.png'),width:1500,height:950,backgroundColor:DEFAULT_PALETTE.background,titleBarStyle:'hidden',...(process.platform!=='darwin'?{titleBarOverlay:{color:DEFAULT_PALETTE.background,symbolColor:DEFAULT_PALETTE.foreground,height:HEIGHT}}:{}),webPreferences:{preload:path.join(__dirname,'chrome-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
  mainWindow=window;
  const chrome=attachWindowChrome({window,WebContentsView,Menu,ipcMain,origin});
- attachDesktopUpdates({app,window,terminal:chrome.terminal,Menu,ipcMain,dialog,shell});
+ attachDesktopUpdates({app,window,origin,terminal:chrome.terminal,Menu,ipcMain,dialog,shell});
  attachPerformanceCapture({contents:chrome.terminal,ipcMain,root});
  chrome.terminal.setWindowOpenHandler(({url})=>{if(/^https:\/\//.test(url))shell.openExternal(url);return {action:'deny'};});
  chrome.terminal.on('will-navigate',(event,url)=>{if(!url.startsWith(origin+'/')){event.preventDefault();if(/^https:\/\//.test(url))shell.openExternal(url);}});
