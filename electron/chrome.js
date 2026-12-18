@@ -24,22 +24,22 @@ for (const button of buttons) {
   });
 }
 if (bridge) {
-  const versionButton = document.querySelector('.version-button');
-  const installed = versionButton.querySelector('[data-installed]');
-  const message = versionButton.querySelector('[data-update-text]');
+  const updateButton = document.querySelector('.update-button');
+  const installed = document.querySelector('[data-installed]');
+  const message = updateButton.querySelector('[data-update-text]');
   let timer;
-  function showVersion({version,status,available,progress}) {
+  function showVersion({version,status,available,progress,background}) {
     clearTimeout(timer);
     installed.textContent='v'+version;
     const labels={checking:'Checking…',current:'Up to date',available:'Update',downloading:progress?progress+'%':'Downloading…',ready:'Install update',installing:'Installing…','download-error':'Retry','check-error':'Check failed'};
-    message.textContent=labels[status]||'';
-    versionButton.dataset.actionable=String(['ready','available','download-error'].includes(status));
-    versionButton.title='Schizo Terminal Local v'+version+(available?' · v'+available+' available':' · Check for updates');
-    versionButton.setAttribute('aria-label',versionButton.title);
-    versionButton.hidden=false;
+    message.textContent=background && !available ? '' : labels[status]||'';
+    updateButton.dataset.actionable=String(['ready','available','download-error'].includes(status));
+    updateButton.title=available?'Update to v'+available:'Check for updates';
+    updateButton.setAttribute('aria-label',updateButton.title);
+    updateButton.hidden=false;
     if(status==='current'||status==='check-error')timer=setTimeout(()=>{message.textContent='';},4000);
   }
-  versionButton.addEventListener('click',()=>bridge.openUpdateMenu(versionButton.getBoundingClientRect().left));
+  updateButton.addEventListener('click',()=>bridge.openUpdateMenu(updateButton.getBoundingClientRect().left));
   bridge.onUpdate(showVersion);
   bridge.updateInfo().then(showVersion);
   bridge.onState(update);

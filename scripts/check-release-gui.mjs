@@ -62,10 +62,10 @@ try{
  const pageSocket=socket;
  socket=new WebSocket(titlebar.webSocketDebuggerUrl);await once(socket,'open');
  try{
-   const version=await until('Desktop version',()=>evaluate("document.querySelector('.version-button:not([hidden]) [data-installed]')?.textContent"));
+   const version=await until('Desktop version',()=>evaluate("document.querySelector('.update-button:not([hidden])') && !document.querySelector('[data-installed]')?.closest('button,a,[role=button]') && document.querySelector('[data-installed]')?.textContent"));
    const source=JSON.parse((await import('node:fs')).readFileSync(new URL('../package.json',import.meta.url)));
    assert.equal(version,'v'+source.version);
-   console.log('Desktop version control',version);
+   console.log('Desktop version and separate update control',version);
  }finally{socket.close();socket=pageSocket;}
  await until('Registration form',()=>evaluate("Boolean(document.querySelector('#auth-form')?.elements.confirm)"));
  console.log('Visible account form in packaged app',health.version,process.platform,process.arch);

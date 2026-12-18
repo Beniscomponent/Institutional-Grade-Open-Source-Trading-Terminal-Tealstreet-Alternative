@@ -7,12 +7,13 @@ const {trustedFrame,HEIGHT}=require('./window-chrome.cjs');
 const release=require('./update-release.cjs');
 
 function updater({version,target,folder,notify,api=release}){
-  let status='idle',offer=null,progress=0,file=null,controller,disposed=false;
-  const state=()=>({version,status,available:offer?.version||null,progress});
+  let status='idle',offer=null,progress=0,file=null,controller,disposed=false,background=false;
+  const state=()=>({version,status,available:offer?.version||null,progress,background});
   function set(next,value=0){status=next;progress=value;if(!disposed)notify(state());}
   const busy=()=>['checking','downloading','confirming','installing'].includes(status);
-  async function check(autoDownload=false){
+  async function check(autoDownload=false,quiet=false){
     if(disposed||!target||busy()||status==='ready') return;
+    background=quiet;
     set('checking');
     try{
       const latest=await api.latest(target);
@@ -27,6 +28,7 @@ function updater({version,target,folder,notify,api=release}){
   }
   async function fetchInstaller(){
     if(disposed||!offer||busy()||status==='ready')return;
+    background=false;
     set('downloading');
     controller=new AbortController();
     const signal=controller.signal;
@@ -88,7 +90,7 @@ function attachDesktopUpdates({app,window,terminal,Menu,ipcMain,dialog,shell}){
   const manager=updater({version,target,folder,notify:state=>{
     if(!closed&&!chrome.isDestroyed()&&chrome.getURL()===url)chrome.send('schizo-chrome:update-state',state);
   }});
-  const check=()=>{if(target&&automatic&&!closed)void manager.check(autoDownload);};
+  const check=()=>{if(target&&automatic&&!closed)void manager.check(autoDownload,true);};
   const first=setTimeout(check,45000),periodic=setInterval(check,12*60*60*1000);
   const isWindows=process.platform==='win32';
   const restart=isWindows||!!appImage;

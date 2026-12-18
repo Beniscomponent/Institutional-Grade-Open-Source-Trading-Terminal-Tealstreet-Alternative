@@ -105,6 +105,14 @@ test('network failures, old versions and disabled targets cannot invoke an insta
     await u.check(true);assert.equal(u.state().status,status);assert.equal(u.state().available,null);
   }
 });
+test('the scheduled check stays in the background and only offers the update',async()=>{
+  const changes=[];
+  const u=updater({version:'0.6.5',target,notify:s=>changes.push(s),api:{latest:async()=>offer}});
+  await u.check(false,true);
+  assert.deepEqual(changes.map(s=>s.status),['checking','available']);
+  assert.ok(changes.every(s=>s.background));
+  assert.equal(u.state().available,offer.version);
+});
 test('cancelling window close disarms the installer, normal shutdown starts it once',()=>{
   for(const veto of [true,false]){
     const app=new EventEmitter(),terminal=new EventEmitter();let calls=0;
