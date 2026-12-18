@@ -85,7 +85,7 @@ With a ranking filter enabled, the local server requests public market-cap data 
 
 ## Profiles and updates
 
-Install an update over the previous version with the app closed. Keep a backup before updating. The desktop profile is separate from the installation.
+Desktop updates are manual. Back up your profile, close the app and install the [latest release](https://github.com/GreenComponentovich/Institutional-Grade-Open-Source-Trading-Terminal-Tealstreet-Alternative/releases/latest) over the previous version. If you use the portable AppImage, replace the AppImage file. The desktop profile is separate from the installation.
 
 | Platform | Profile folder |
 | --- | --- |

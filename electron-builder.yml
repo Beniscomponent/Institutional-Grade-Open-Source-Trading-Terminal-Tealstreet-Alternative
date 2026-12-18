@@ -14,8 +14,8 @@ files:
   - package.json
   - LICENSE
   - THIRD-PARTY.md
-  - MONACO-LICENSE.txt
-  - MONACO-NOTICES.txt
+  - licenses/MONACO-LICENSE.txt
+  - licenses/MONACO-NOTICES.txt
 win:
   icon: public/static/schizo/icon.ico
   target: nsis

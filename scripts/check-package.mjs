@@ -30,6 +30,14 @@ const source=JSON.parse(readFileSync(new URL('../package.json',import.meta.url))
 assert.equal(pkg.version,source.version);
 assert.equal(pkg.main,'electron/main.cjs');
 for(const file of [pkg.main,'server.mjs','assets/auth.html','assets/trade.html','public/static/charting_library/sameorigin.html','public/market-classes.mjs','LICENSE','THIRD-PARTY.md'])accessSync(path.join(root,file));
+// Check the links shipped with the package. The published 0.6.4 builds link to root-level notices.
+const notices=readFileSync(path.join(root,'THIRD-PARTY.md'),'utf8');
+for(const name of ['MONACO-LICENSE.txt','MONACO-NOTICES.txt']){
+ const file=pkg.version==='0.6.4' && notices.includes(']('+name+')') ? name : 'licenses/'+name;
+ assert.ok(notices.includes(']('+file+')'),'Missing link to '+file);
+ const original=readFileSync(new URL('../licenses/'+name,import.meta.url));
+ assert.ok(readFileSync(path.join(root,file)).equals(original),'Changed license text in '+file);
+}
 for(const file of ['.env','developer.config.json','node_modules/electron-builder','public/community-chat.mjs','release-check.cjs','data','machine-key','state.enc'])assert.equal(existsSync(path.join(root,file)),false,file);
 assert.ok(!readdirSync(root).some(file=>file.endsWith('.log')));
 const script=fileURLToPath(new URL('./check-local-edition.mjs',import.meta.url));
